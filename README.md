@@ -591,8 +591,4 @@ python manage.py compilemessages
 
 ---
 
-<div align="center">
 
-Built by **[Nare Manukyan](https://github.com/naremanukiian)**
-
-</div>
