@@ -1,0 +1,277 @@
+{% extends "documents/base.html" %}{% load i18n doclingo %}
+{% block title %}{{ job.document_title|default:job.original_filename }}{% endblock %}
+{% block body_attrs %}data-stream="{% url 'job_stream' job.pk %}?after={{ events|length }}" data-status="{{ job.status }}" data-user="{{ user.get_username }}"{% if can_edit %} data-edit-url="{% url 'job_edit' job.pk %}" data-retranslate-url="{% url 'job_retranslate' job.pk %}"{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head ws-head">
+  <div>
+    <a class="back" href="{% url 'review_queue' %}">← {% translate "Review queue" %}</a>
+    <h1 class="display doc-title">{% if job.is_processing %}{% translate "Reading the document" %}{% else %}{{ job.document_title|default:_("Document") }}{% if target_title and schema.slug != "generic" %}<span class="tr" lang="{{ job.target_lang }}">{{ target_title }}</span>{% endif %}{% endif %}</h1>
+    <p class="facts">
+      <span class="status s-{{ job.status }}">{{ job.get_status_display }}</span>
+      <span>{{ job.original_filename }}</span>
+      <span>{{ job.get_source_lang_display }} → <b>{{ job.get_target_lang_display }}</b></span>
+      {% if job.priority == "express" %}<span class="chip express">{% translate "Express" %}</span>{% endif %}
+      {% if job.due_at and not job.certificate_number %}<span>{% translate "Due" %} <b class="{% if job.is_overdue %}late{% endif %}">{{ job.due_at|date:"j M, H:i" }}</b></span>{% endif %}
+      {% if job.translator %}<span>{% translate "Translator" %} <b>{{ job.translator.get_full_name|default:job.translator.get_username }}</b></span>{% endif %}
+      {% if job.notary %}<span>{% translate "Notary" %} <b>{{ job.notary.get_full_name|default:job.notary.get_username }}</b></span>{% endif %}
+      {% if job.client_reference %}<span>{% translate "Reference" %} <b>{{ job.client_reference }}</b></span>{% endif %}
+    </p>
+  </div>
+
+  <div class="ws-actions">
+    <form method="post" action="{% url 'job_transition' job.pk %}" class="actions" id="action-form">{% csrf_token %}
+      {% for name, a in primary_actions %}
+        {% if name == "approve" %}
+          <button type="button" class="btn foil" data-action="approve" data-dialog="dlg-approve" data-gated {% if gate %}disabled aria-describedby="gate-note"{% endif %}>{{ a.label }}</button>
+        {% else %}
+          <button class="btn primary" name="action" value="{{ name }}" data-action="{{ name }}" {% if a.gate %}data-gated{% if gate %} disabled aria-describedby="gate-note"{% endif %}{% endif %}>{{ a.label }}</button>
+        {% endif %}
+      {% endfor %}
+    </form>
+    <details class="menu">
+      <summary class="btn">{% translate "More" %} <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="menu-pop right" role="menu">
+        {% if has_output %}
+        <p class="menu-label">{% translate "Download" %}</p>
+        <a class="menu-item" role="menuitem" href="{% url 'job_download' job.pk 'pdf' %}" download>{% translate "Translation (PDF)" %}{% if not job.certificate_number %} <span class="small muted">· {% translate "draft" %}</span>{% endif %}</a>
+        <a class="menu-item" role="menuitem" href="{% url 'job_download' job.pk 'docx' %}" download>{% translate "Translation (Word)" %}</a>
+        <a class="menu-item" role="menuitem" href="{% url 'job_download' job.pk 'review' %}" download>{% translate "Side by side (PDF)" %}</a>
+        <a class="menu-item" role="menuitem" href="{% url 'job_download' job.pk 'json' %}" download>{% translate "Data (JSON)" %}</a>
+        {% endif %}
+        {% if secondary_actions or dialog_actions %}<p class="menu-label">{% translate "Workflow" %}</p>{% endif %}
+        {% for name, a in secondary_actions %}
+          <button class="menu-item" role="menuitem" form="action-form" name="action" value="{{ name }}">{{ a.label }}</button>
+        {% endfor %}
+        {% for name, a in dialog_actions %}
+          <button type="button" class="menu-item danger" role="menuitem" data-dialog="dlg-{{ name }}">{{ a.label }}…</button>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+</div>
+
+{% if gate %}
+<div class="alert warn" id="gate-note" data-gate-note>
+  <b>{% translate "Before this can move on:" %}</b> {% for g in gate %}{{ g }}{% if not forloop.last %}; {% endif %}{% endfor %}.
+</div>
+{% elif job.status == "translation_review" %}
+<div class="alert info">{% translate "Claim this document to start correcting the machine translation." %}</div>
+{% elif job.status == "notary_review" %}
+<div class="alert info">{% translate "The translator has finished. A notary can claim it for certification." %}</div>
+{% endif %}
+{% if status_reason %}<div class="alert err"><b>{% translate "Reason given:" %}</b> {{ status_reason }}</div>{% endif %}
+
+{% if job.is_processing %}
+<section class="sheet scanning-card">
+  <div class="progress" role="progressbar" aria-label="{% translate 'Reading progress' %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ job.progress }}">
+    <div class="meter"><i id="meter" style="width:{{ job.progress }}%"></i></div>
+    <span id="stage" class="small muted">{{ job.stage|default:_("Waiting for a worker") }}</span>
+  </div>
+</section>
+{% endif %}
+{% if job.error and job.status == "failed" %}<div class="alert err">{% translate "Processing failed:" %} {{ job.error|truncatechars:200 }}</div>{% endif %}
+
+{% if job.certificate_number %}
+<section class="sheet cert compact{% if job.status == 'revoked' %} revoked{% endif %}{% if just_certified %} stamp-in{% endif %}">
+  {% include "documents/_seal.html" with number=job.certificate_number src=job.source_lang tgt=job.target_lang status=job.status %}
+  <div>
+    <h2 class="display">{% if job.status == "revoked" %}{% translate "This certificate was revoked" %}{% else %}{% translate "Certified and digitally signed" %}{% endif %}</h2>
+    {% if job.status == "revoked" %}<p class="late">{{ job.revoked_at|date:"j M Y, H:i" }} — {{ job.revocation_reason }}</p>{% endif %}
+    <dl class="kv compact">
+      <dt>{% translate "Certificate" %}</dt><dd class="code">{{ job.certificate_number }}</dd>
+      <dt>{% translate "Signed by" %}</dt><dd>{{ job.notary.get_full_name|default:job.notary.get_username }}, {{ job.certified_at|date:"j M Y, H:i" }}</dd>
+      <dt>{% translate "Notary key" %}</dt><dd class="code">{{ job.signing_key.fingerprint }}</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn sm primary" href="{% url 'job_download' job.pk 'pdf' %}" download>{% translate "Download PDF" %}</a>
+      <a class="btn sm" href="{% url 'verify_number' job.certificate_number %}">{% translate "Open the verification page" %}</a>
+      <button class="btn sm" type="button" data-copy="{{ verify_url }}">{% translate "Copy verification link" %}</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if has_output %}
+<div class="tabs" data-tabs data-default="{{ default_tab }}">
+  <div class="tablist" role="tablist" aria-label="{% translate 'Workspace' %}">
+    <button role="tab" id="tab-check" aria-controls="panel-check" data-tab="check" data-key="1">{% translate "Check translation" %}{% if flag_count %} <span class="count" data-tab-count>{{ flag_count }}</span>{% endif %}</button>
+    <button role="tab" id="tab-final" aria-controls="panel-final" data-tab="final" data-key="2">{% translate "Final document" %}</button>
+    <button role="tab" id="tab-history" aria-controls="panel-history" data-tab="history" data-key="3">{% translate "History" %}</button>
+  </div>
+
+  {# ------------------------------------------------ 1. check the translation against the original #}
+  <div role="tabpanel" id="panel-check" aria-labelledby="tab-check" class="panel">
+    <div class="ws">
+      <section class="ws-orig" aria-label="{% translate 'Original document' %}" data-zoom-scope>
+        <div class="ws-bar">
+          <span class="small"><b>{% translate "Original" %}</b> · {{ job.get_source_lang_display }}</span>
+          <div class="zoom" role="group" aria-label="{% translate 'Zoom' %}">
+            <button type="button" class="icon-btn" data-zoom="-1" aria-label="{% translate 'Zoom out' %}">−</button>
+            <output aria-live="polite">100%</output>
+            <button type="button" class="icon-btn" data-zoom="1" aria-label="{% translate 'Zoom in' %}">+</button>
+          </div>
+        </div>
+        <div class="pane" tabindex="0" aria-label="{% translate 'Original pages, scrollable' %}">
+          <div class="pages">
+          {% for p in pages %}
+            <div class="page-frame" data-page="{{ p.page.number }}">
+              <img src="{% url 'page_image' job.pk p.page.number %}" alt="{% blocktranslate with n=p.page.number %}Page {{ n }} of the original{% endblocktranslate %}">
+              {% for it in p.items %}<span class="box {{ it.kind }}{% if it.flagged %} flagged{% endif %}" data-ref="{{ it.id }}" style="left:{{ it.left }}%;top:{{ it.top }}%;width:{{ it.width }}%;height:{{ it.height }}%" title="{{ it.text }}"></span>{% endfor %}
+              <span class="page-no">{{ p.page.number }}</span>
+            </div>
+          {% endfor %}
+          </div>
+        </div>
+        <p class="small muted ws-note">{% with p=pages.0.page %}{% blocktranslate with c=p.mean_confidence|floatformat:0 %}Text recognition confidence {{ c }}%.{% endblocktranslate %}{% if p.perspective_corrected %} {% translate "Photo flattened." %}{% endif %}{% if p.skew_corrected %} {% blocktranslate with d=p.skew_corrected %}Straightened by {{ d }}°.{% endblocktranslate %}{% endif %}{% endwith %}</p>
+      </section>
+
+      <section class="ws-items" aria-label="{% translate 'Translation, in reading order' %}" data-filter="{% if flag_count and can_edit %}flagged{% else %}all{% endif %}">
+        <div class="ws-bar">
+          <div class="seg-links" role="group" aria-label="{% translate 'Show' %}">
+            <button type="button" data-filter-btn="flagged" aria-pressed="{% if flag_count and can_edit %}true{% else %}false{% endif %}">{% translate "To check" %} <span data-dock-count-mirror>{{ flag_count }}</span></button>
+            <button type="button" data-filter-btn="all" aria-pressed="{% if flag_count and can_edit %}false{% else %}true{% endif %}">{% translate "All" %} {{ items|length }}</button>
+          </div>
+          {% if can_edit %}<span class="save-state" data-save-state aria-live="polite">{% translate "Changes save automatically" %}</span>{% endif %}
+        </div>
+        <div class="checked-meter" data-total="{{ items|length }}" aria-hidden="true"><i style="width:{{ checked_pct }}%"></i></div>
+
+        <form method="post" action="{% url 'job_edit' job.pk %}" class="items">{% csrf_token %}
+        {% for it in items %}{% with o=it.obj %}
+          <article class="item{% if o.flagged %} row-flagged{% endif %}" id="{{ it.id }}" data-ref="{{ it.id }}">
+            {% if it.kind == "field" %}
+            <header>
+              <b>{{ o.label_target|default:o.label_source }}</b>
+              <span class="small muted" lang="{{ job.source_lang }}">{{ o.label_source }}</span>
+              {% if o.required %}<span class="chip">{% translate "required" %}</span>{% endif %}
+              <span class="page-tag small muted">{% blocktranslate with n=it.page %}p. {{ n }}{% endblocktranslate %}</span>
+            </header>
+            <p class="src" lang="{{ job.source_lang }}">{{ o.value_source|default:"—" }}{% if o.value_source %} <span class="small muted">· {% blocktranslate with c=o.confidence|floatformat:0 %}{{ c }}% sure{% endblocktranslate %}</span>{% endif %}</p>
+            {% if can_edit %}<label class="sr-only" for="t-{{ it.id }}">{% blocktranslate with l=o.label_source %}Translation of {{ l }}{% endblocktranslate %}</label>
+              <textarea id="t-{{ it.id }}" name="{{ it.id }}" rows="1" lang="{{ job.target_lang }}">{{ o.value_target }}</textarea>
+            {% else %}<p class="tgt" lang="{{ job.target_lang }}">{{ o.value_target|default:"—" }}</p>{% endif %}
+            {% if o.flagged %}<div class="flag"><span>{{ o.flag_reason|default:_("Needs a human check") }}</span>
+              {% if can_edit %}<label class="check"><input type="checkbox" name="verify-{{ it.id }}"> {% translate "Correct" %}</label>{% endif %}</div>{% endif %}
+            {% if o.edited %}<p class="edited-note">{% translate "Corrected by a reviewer. Machine suggested:" %} {{ o.machine_value_target|default:"—" }}</p>{% endif %}
+            <footer class="prov"><span class="chip" title="{% translate 'How it was read' %}">{{ o.method|extraction_label }}</span><span class="chip" data-method title="{% translate 'How it was translated' %}">{{ o.translation_method|translation_label }}</span>
+              {% if can_edit and o.value_source and o.kind in "text place country" %}<button type="button" class="btn sm ghost" data-retranslate="{{ it.id }}">{% translate "Translate again" %}</button>{% endif %}</footer>
+            {% else %}
+            <header><b>{% if o.line_count > 1 %}{% translate "Paragraph" %}{% else %}{% translate "Text" %}{% endif %}</b><span class="page-tag small muted">{% blocktranslate with n=it.page %}p. {{ n }}{% endblocktranslate %}</span></header>
+            <p class="src" lang="{{ job.source_lang }}">{{ o.source_text }}</p>
+            {% if can_edit %}<label class="sr-only" for="t-{{ it.id }}">{% translate "Translation" %}</label>
+              <textarea id="t-{{ it.id }}" name="{{ it.id }}" rows="1" lang="{{ job.target_lang }}">{{ o.target_text }}</textarea>
+            {% else %}<p class="tgt" lang="{{ job.target_lang }}">{{ o.target_text }}</p>{% endif %}
+            {% if o.flagged %}<div class="flag"><span>{% if o.translation_method == "untranslated" %}{% translate "No translation found — please translate" %}{% else %}{% translate "Check this text" %}{% endif %}</span>
+              {% if can_edit %}<label class="check"><input type="checkbox" name="verify-{{ it.id }}"> {% translate "Correct" %}</label>{% endif %}</div>{% endif %}
+            <footer class="prov"><span class="chip" data-method>{{ o.translation_method|translation_label }}</span>
+              {% if can_edit and o.translation_method != "verbatim" %}<button type="button" class="btn sm ghost" data-retranslate="{{ it.id }}">{% translate "Translate again" %}</button>{% endif %}</footer>
+            {% endif %}
+          </article>
+        {% endwith %}{% empty %}
+          <div class="empty">{% translate "No text was found on this document." %}</div>
+        {% endfor %}
+        <div class="empty all-clear">{% translate "Nothing left to check. Switch to “All” to see every line." %}</div>
+        {% if can_edit %}<noscript><button class="btn primary" type="submit">{% translate "Save corrections" %}</button></noscript>{% endif %}
+        </form>
+      </section>
+    </div>
+  </div>
+
+  {# ------------------------------------------------ 2. the document the client will receive #}
+  <div role="tabpanel" id="panel-final" aria-labelledby="tab-final" class="panel" hidden>
+    <div class="final">
+      <section aria-label="{% translate 'Original document' %}">
+        <p class="cap"><b>{% translate "Original" %}</b><span class="muted">{{ job.get_source_lang_display }}</span></p>
+        <div class="pane tall" tabindex="0" aria-label="{% translate 'Original pages, scrollable' %}"><div class="pages">
+          {% for p in pages %}<div class="page-frame"><img src="{% url 'page_image' job.pk p.page.number %}" alt="{% blocktranslate with n=p.page.number %}Page {{ n }} of the original{% endblocktranslate %}" loading="lazy"></div>{% endfor %}
+        </div></div>
+      </section>
+      <section aria-label="{% translate 'Final translation' %}">
+        <p class="cap"><b>{% translate "Translation as the client receives it" %}</b><span class="muted">{% if job.certificate_number %}{% translate "certified" %}{% else %}{% translate "draft until certified" %}{% endif %}</span></p>
+        <div class="pdf-frame tall"><iframe data-src="{% url 'job_download' job.pk 'pdf' %}?inline=1#view=FitH" title="{% translate 'Final translation (PDF)' %}"></iframe></div>
+        <p class="small muted pdf-fallback">{% translate "Reflects saved corrections. Preview not showing?" %} <a href="{% url 'job_download' job.pk 'pdf' %}?inline=1" target="_blank" rel="noopener">{% translate "Open it in a new tab" %}</a></p>
+      </section>
+    </div>
+  </div>
+
+  {# ------------------------------------------------ 3. tamper-evident history #}
+  <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" class="panel" hidden>
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>{% translate "History" %}</h2>
+        {% if chain_ok %}<span class="chain-badge" title="{% translate 'Each entry contains the fingerprint of the previous one, so edits or deletions would be detected' %}">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l6 2.5v4c0 3.6-2.6 6.4-6 7.5-3.4-1.1-6-3.9-6-7.5v-4z" fill="currentColor" opacity=".18"/><path d="M5 8.2l2 2 4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {% translate "Tamper-evident log intact" %}</span>
+        {% else %}<span class="chain-badge broken">{% blocktranslate with n=chain_bad %}Log was altered at entry {{ n }}{% endblocktranslate %}</span>{% endif %}
+      </div>
+      <ol class="chain">
+        {% for e in events %}<li class="k-{{ e.action }}">
+          <span class="who">{% if e.actor_label == "system" %}DocLingo{% else %}{{ e.actor_label }}{% endif %}</span> {{ e.action|action_label }}
+          <time class="small muted" datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|date:"j M, H:i:s" }}</time>
+          {% if e.note and e.action != "processed" and e.action != "submitted" %}<div class="small muted">{{ e.note|truncatechars:240 }}</div>{% endif %}
+          <div class="hash" title="{% translate 'SHA-256 of this entry' %}">{{ e.hash|slice:":32" }}</div>
+        </li>{% endfor %}
+      </ol>
+      {% timing_segments job.metrics as segs %}
+      {% if segs %}
+      <h3>{% blocktranslate with ms=job.metrics.timings_ms.total|default:0 %}Processing time, {{ ms }} ms{% endblocktranslate %}</h3>
+      <div class="timings" role="img" aria-label="{% translate 'Processing time by stage' %}">{% for s in segs %}<i style="width:{{ s.pct }}%;background:{{ s.color }}" title="{{ s.label }}: {{ s.ms }} ms"></i>{% endfor %}</div>
+      <p class="small muted legend">{% for s in segs %}<span><i style="background:{{ s.color }}"></i>{{ s.label }} {{ s.ms }} ms</span>{% endfor %}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% elif not job.is_processing %}
+<div class="empty big">{% translate "There is nothing to review: the file could not be read." %}</div>
+{% endif %}
+
+{% if can_edit %}
+<div class="dock" id="dock" role="region" aria-label="{% translate 'Review assistant' %}">
+  <div class="dock-count"><b data-dock-count>{{ flag_count }}</b><span data-dock-label>{% if flag_count == 1 %}{% translate "item left to check" %}{% else %}{% translate "items left to check" %}{% endif %}</span></div>
+  <div class="dock-nav">
+    <button type="button" class="btn sm" data-dock="prev">{% translate "Previous" %} <kbd>K</kbd></button>
+    <button type="button" class="btn sm" data-dock="next">{% translate "Next" %} <kbd>J</kbd></button>
+    <button type="button" class="btn sm" data-dock="verify">{% translate "Correct" %} <kbd>V</kbd></button>
+    <button type="button" class="btn sm" data-dock="edit">{% translate "Edit" %} <kbd>E</kbd></button>
+  </div>
+  <div class="dock-done">
+    {% for name, a in primary_actions %}{% if name == "submit_to_notary" or name == "approve" %}
+      <button type="button" class="btn {% if name == 'approve' %}foil{% else %}primary{% endif %} sm" data-dock-action="{{ name }}">{{ a.label }}</button>
+    {% endif %}{% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{# ------------------------------------------------ dialogs: decisions that need a reason, and certification #}
+{% for name, a in dialog_actions %}
+<dialog class="modal" id="dlg-{{ name }}" aria-labelledby="dlg-{{ name }}-t">
+  <form method="post" action="{% url 'job_transition' job.pk %}">{% csrf_token %}
+    <input type="hidden" name="action" value="{{ name }}">
+    <h2 id="dlg-{{ name }}-t">{{ a.label }}</h2>
+    <p class="muted">{% if name == "request_changes" %}{% translate "The translator will see your note and the document returns to them." %}{% elif name == "reject" %}{% translate "The client is told the document can't be certified and sees your reason. This ends the job." %}{% else %}{% translate "The verification page will show the certificate as revoked, with your reason. This can't be undone." %}{% endif %}</p>
+    <div class="field"><label for="note-{{ name }}">{% translate "Reason" %}</label>
+      <textarea id="note-{{ name }}" name="note" rows="4" required minlength="3"></textarea></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close>{% translate "Cancel" %}</button>
+      <button class="btn {% if name == 'request_changes' %}primary{% else %}danger solid{% endif %}" type="submit">{{ a.label }}</button>
+    </div>
+  </form>
+</dialog>
+{% endfor %}
+{% for name, a in primary_actions %}{% if name == "approve" %}
+<dialog class="modal" id="dlg-approve" aria-labelledby="dlg-approve-t">
+  <form method="post" action="{% url 'job_transition' job.pk %}">{% csrf_token %}
+    <input type="hidden" name="action" value="approve">
+    <h2 id="dlg-approve-t">{% translate "Certify and sign this translation" %}</h2>
+    <p class="muted">{% translate "Your notary key signs the translation, the original file and the history. The certificate can be revoked later, but not edited." %}</p>
+    <ul class="confirm-list">
+      <li><label class="check"><input type="checkbox" required> {% translate "I compared the translation with the original document" %}</label></li>
+      <li><label class="check"><input type="checkbox" required> {% translate "Names, dates and document numbers match the original" %}</label></li>
+    </ul>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-close>{% translate "Cancel" %}</button>
+      <button class="btn foil" type="submit">{% translate "Certify & sign" %}</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}{% endfor %}
+{% endblock %}

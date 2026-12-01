@@ -1,0 +1,40 @@
+x-env: &env
+  DATABASE_URL: postgres://doclingo:doclingo@db:5432/doclingo
+  DOCLINGO_EXECUTION_MODE: worker
+  DOCLINGO_MEDIA: /data/media
+  DOCLINGO_SITE_URL: http://localhost:8000
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+  DJANGO_DEBUG: "1"                 # set to 0 behind HTTPS in production
+  DJANGO_SECRET_KEY: change-me-please
+  # DOCLINGO_ENCRYPTION_KEY: <python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())">
+  # DOCLINGO_TRANSLATOR: libretranslate   (and uncomment the libretranslate service)
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: doclingo, POSTGRES_USER: doclingo, POSTGRES_PASSWORD: doclingo}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U doclingo"], interval: 3s, retries: 20}
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment: *env
+    volumes: [data:/data]
+    depends_on: {db: {condition: service_healthy}}
+  worker:
+    build: .
+    command: python manage.py run_worker
+    environment: *env
+    volumes: [data:/data]
+    depends_on: {db: {condition: service_healthy}}
+    deploy: {replicas: 2}           # SKIP LOCKED lets several workers share the queue safely
+  purge:
+    build: .
+    command: sh -c "while true; do python manage.py purge_expired; sleep 86400; done"
+    environment: *env
+    volumes: [data:/data]
+    depends_on: {db: {condition: service_healthy}}
+  # libretranslate:
+  #   image: libretranslate/libretranslate
+  #   environment: {LT_LOAD_ONLY: "en,fr,de,ru"}
+volumes: {pg: {}, data: {}}

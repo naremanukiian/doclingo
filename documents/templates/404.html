@@ -1,0 +1,10 @@
+{% extends "documents/base.html" %}{% load i18n %}
+{% block title %}{% translate "Page not found" %}{% endblock %}
+{% block content %}
+<div class="verify-hero">
+  <p class="muted">404</p>
+  <h1 class="display">{% translate "This page doesn't exist" %}</h1>
+  <p class="muted">{% translate "The link may be mistyped, or the document was removed." %}</p>
+  <p style="margin-top:24px"><a class="btn primary" href="{% url 'index' %}">{% translate "DocLingo home" %}</a></p>
+</div>
+{% endblock %}

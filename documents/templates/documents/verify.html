@@ -1,0 +1,61 @@
+{% extends "documents/base.html" %}{% load i18n %}
+{% block title %}{% translate "Verify a certificate" %}{% endblock %}
+{% block content %}
+<div class="verify-hero">
+  <h1 class="display">{% translate "Check a certified translation" %}</h1>
+  <p class="muted">{% translate "Enter the certificate number printed next to the notary's seal, or scan the QR code. We re-check the notary's signature, the translated text, the original file and the full history." %}</p>
+  <form method="get" action="{% url 'verify' %}" class="verify-form" role="search">
+    <label class="sr-only" for="cert-no">{% translate "Certificate number" %}</label>
+    <input id="cert-no" type="text" name="number" value="{{ number }}" placeholder="DL-20261016-1A2B3C4D" spellcheck="false" autocomplete="off" autocapitalize="characters">
+    <button class="btn primary" type="submit">{% translate "Check" %}</button>
+  </form>
+</div>
+
+{% if not_found %}
+<section class="sheet result verdict-card bad" role="status">
+  <p class="verdict">{% blocktranslate %}{{ number }} was never issued{% endblocktranslate %}</p>
+  <p class="muted">{% translate "No certificate with this number exists on this service. Check for typing mistakes; if the number is right, treat the document as unverified." %}</p>
+</section>
+{% elif v %}
+<section class="sheet result cert{% if not v.valid %} revoked{% endif %}" role="status">
+  {% if v.valid %}{% include "documents/_seal.html" with number=v.certificate_number src=v.source_lang tgt=v.target_lang status="valid" %}{% elif v.status == "revoked" %}{% include "documents/_seal.html" with number=v.certificate_number src=v.source_lang tgt=v.target_lang status="revoked" %}{% else %}{% include "documents/_seal.html" with number=v.certificate_number src=v.source_lang tgt=v.target_lang status="invalid" %}{% endif %}
+  <div>
+    <p class="verdict {% if v.valid %}ok{% else %}bad{% endif %}">
+      {% if v.valid %}{% translate "Valid certified translation" %}{% elif v.status == "revoked" %}{% translate "This certificate was revoked" %}{% else %}{% translate "Verification failed" %}{% endif %}</p>
+    <p class="muted">{% blocktranslate with t=v.document_type s=v.source_lang|upper g=v.target_lang|upper n=v.notary %}{{ t }}, {{ s }} to {{ g }}, certified by {{ n }}.{% endblocktranslate %}</p>
+    {% if v.revoked_at %}<p class="late">{% translate "Reason:" %} {{ v.revocation_reason }}</p>{% endif %}
+    <ul class="checks">{% for label, ok in v.check_rows %}<li class="{% if not ok %}fail{% endif %}">{{ label }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+<section class="sheet result">
+  <h2>{% translate "Do you hold the original document?" %}</h2>
+  <p class="muted small">{% translate "Choose the file that was translated. Its fingerprint is compared on the server; the file is not stored." %}</p>
+  <form method="post" enctype="multipart/form-data" class="actions file-compare">{% csrf_token %}
+    <label class="sr-only" for="orig-file">{% translate "Original document file" %}</label>
+    <input id="orig-file" type="file" name="file" required>
+    <button class="btn" type="submit">{% translate "Compare" %}</button>
+  </form>
+  {% if file_match is not None %}<p class="verdict small-v {% if file_match %}ok{% else %}bad{% endif %}" role="status">
+    {% if file_match %}{% translate "This file is exactly the source document that was translated." %}{% else %}{% translate "This file is not the document that was certified." %}{% endif %}</p>{% endif %}
+
+  <details class="tech">
+    <summary>{% translate "Technical details for independent checking" %}</summary>
+    <dl class="kv">
+      <dt>{% translate "Certificate" %}</dt><dd class="code">{{ v.certificate_number }}</dd>
+      <dt>{% translate "Signed at" %}</dt><dd>{{ v.certified_at }}</dd>
+      <dt>{% translate "Notary key" %}</dt><dd class="code">{{ v.notary_key }}<br>{{ v.public_key }}</dd>
+      <dt>{% translate "Content SHA-256" %}</dt><dd class="code">{{ v.content_hash }}</dd>
+      <dt>{% translate "Ed25519 signature" %}</dt><dd class="code">{{ v.signature }}</dd>
+      <dt>{% translate "Machine-readable" %}</dt><dd><a href="{% url 'api_verify' v.certificate_number %}">/api/verify/{{ v.certificate_number }}/</a></dd>
+    </dl>
+  </details>
+</section>
+{% else %}
+<ul class="verify-how">
+  <li><b>{% translate "Signature" %}</b><span>{% translate "The notary's Ed25519 signature is checked against their public key." %}</span></li>
+  <li><b>{% translate "Content" %}</b><span>{% translate "The translated text must match exactly what was signed." %}</span></li>
+  <li><b>{% translate "History" %}</b><span>{% translate "Every step is chained by fingerprints, so tampering shows." %}</span></li>
+</ul>
+{% endif %}
+{% endblock %}

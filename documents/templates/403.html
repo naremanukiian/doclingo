@@ -1,0 +1,10 @@
+{% extends "documents/base.html" %}{% load i18n %}
+{% block title %}{% translate "No access" %}{% endblock %}
+{% block content %}
+<div class="verify-hero">
+  <p class="muted">403</p>
+  <h1 class="display">{% translate "You don't have access to this page" %}</h1>
+  <p class="muted">{% translate "It belongs to another account or to another role. If you think you should see it, sign in with the right account." %}</p>
+  <p style="margin-top:24px"><a class="btn primary" href="{% url 'index' %}">{% translate "DocLingo home" %}</a></p>
+</div>
+{% endblock %}

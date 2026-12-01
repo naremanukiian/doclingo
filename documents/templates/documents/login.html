@@ -1,0 +1,30 @@
+{% extends "documents/base.html" %}{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block fullbleed %}
+<main class="auth" id="main" tabindex="-1">
+  <div class="art" aria-hidden="true">
+    <span data-guilloche data-size="900" data-layers="14" data-w=".6" data-color="#4FD6BB" style="position:absolute;width:150%;aspect-ratio:1;left:-25%;top:-30%;opacity:.45"></span>
+    <p>{% translate "Official documents, translated and signed by people who are accountable for them." %}</p>
+  </div>
+  <div class="form">
+    <div>
+      <h1 class="display">{% translate "Sign in" %}</h1>
+      <p class="muted lead-s">{% translate "New here?" %} <a href="{% url 'signup' %}">{% translate "Create a client account" %}</a></p>
+      <form method="post" class="stack">{% csrf_token %}
+        {% if form.errors %}<div class="alert err" role="alert">{% translate "That username and password don't match. Check them and try again." %}</div>{% endif %}
+        <div class="field"><label for="id_username">{% translate "Username" %}</label><input type="text" name="username" id="id_username" autocomplete="username" autocapitalize="none" autofocus required value="{{ form.username.value|default:'' }}"></div>
+        <div class="field"><label for="id_password">{% translate "Password" %}</label>
+          <div class="pw"><input type="password" name="password" id="id_password" autocomplete="current-password" required>
+          <button type="button" class="linkish" data-reveal="id_password" aria-pressed="false">{% translate "Show" %}</button></div></div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn primary lg block" type="submit">{% translate "Sign in" %}</button>
+      </form>
+      <div class="demo small">
+        <p class="muted">{% translate "Demo accounts — the password is the same as the name:" %}</p>
+        <p><button type="button" class="chip-btn" data-demo="client">client</button><button type="button" class="chip-btn" data-demo="translator">translator</button><button type="button" class="chip-btn" data-demo="notary">notary</button><button type="button" class="chip-btn" data-demo="admin">admin</button></p>
+      </div>
+      <p class="small muted"><a href="{% url 'verify' %}">{% translate "Check a certificate without signing in" %}</a></p>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load i18n %}<div class="seal" aria-hidden="true">
+  <div class="disc">
+    <span data-guilloche data-size="200" data-layers="8" data-w=".7" data-color="rgba(14,38,48,.45)" style="position:absolute;inset:8%"></span>
+    <svg viewBox="0 0 200 200">
+      <defs><path id="ring-{{ number }}" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+      <circle cx="100" cy="100" r="93" fill="none" stroke="rgba(14,38,48,.5)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="71" fill="none" stroke="rgba(14,38,48,.5)" stroke-width="1"/>
+      <text><textPath href="#ring-{{ number }}">{{ number }} · CERTIFIED TRANSLATION · {{ src|upper }}→{{ tgt|upper }} ·</textPath></text>
+      <path class="mark" d="M78 101l15 15 31-34" fill="none" stroke="#0E2630" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  {% if status == "revoked" %}<div class="void">{% translate "REVOKED" %}</div>{% elif status == "invalid" %}<div class="void">{% translate "VOID" %}</div>{% endif %}
+</div>

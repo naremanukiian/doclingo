@@ -1,0 +1,12 @@
+{% load i18n %}<a class="card{% if j.is_overdue %} overdue{% endif %}{% if j.translator_id == user.pk and j.status == 'in_translation' or j.notary_id == user.pk and j.status == 'in_notary' %} mine{% endif %}" href="{% url 'job_detail' j.pk %}">
+  <span class="t">{{ j.document_title|default:j.original_filename }}</span>
+  <span class="small muted fn">{{ j.original_filename }}</span>
+  <span class="m">
+    {% if j.priority == "express" %}<span class="chip express">{% translate "Express" %}</span>{% endif %}
+    <span class="chip"><span class="code">{{ j.source_lang|upper }}</span>&nbsp;→&nbsp;<span class="code">{{ j.target_lang|upper }}</span></span>
+    {% if not j.is_processing and j.flagged_count %}<span class="chip warn">{% blocktranslate count n=j.flagged_count %}{{ n }} to check{% plural %}{{ n }} to check{% endblocktranslate %}</span>{% endif %}
+    {% if j.status == "failed" %}<span class="chip bad">{% translate "Failed" %}</span>{% endif %}
+  </span>
+  <span class="due"><span>{% if j.status == "in_translation" %}{{ j.translator.get_username }}{% elif j.status == "in_notary" %}{{ j.notary.get_username }}{% elif j.status == "processing" %}{{ j.stage }}{% else %}{{ j.client_reference }}{% endif %}</span>
+    {% if j.due_at %}<span class="{% if j.is_overdue %}late{% endif %}">{% if j.is_overdue %}{% blocktranslate with t=j.due_at|timesince %}{{ t }} late{% endblocktranslate %}{% else %}{% blocktranslate with t=j.due_at|timeuntil %}{{ t }} left{% endblocktranslate %}{% endif %}</span>{% endif %}</span>
+</a>

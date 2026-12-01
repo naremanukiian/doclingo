@@ -1,0 +1,1980 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-10 16:54+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: documents/context.py:13
+msgid "Saving…"
+msgstr "Сохранение…"
+
+#: documents/context.py:13
+msgid "Saved just now"
+msgstr "Сохранено только что"
+
+#: documents/context.py:13
+#, python-format
+msgid "Saved %s s ago"
+msgstr "Сохранено %s с назад"
+
+#: documents/context.py:14
+#, python-format
+msgid "Saved %s min ago"
+msgstr "Сохранено %s мин назад"
+
+#: documents/context.py:14
+msgid "Editing…"
+msgstr "Редактирование…"
+
+#: documents/context.py:14
+msgid "Not saved — check your connection"
+msgstr "Не сохранено — проверьте подключение"
+
+#: documents/context.py:15
+#, python-format
+msgid "Couldn't save: %s"
+msgstr "Не удалось сохранить: %s"
+
+#: documents/context.py:15
+msgid "Translating…"
+msgstr "Перевод…"
+
+#: documents/context.py:16
+#, python-format
+msgid "New translation from %s. It saves automatically; edit it if needed."
+msgstr ""
+"Новый перевод от %s. Он сохраняется автоматически; при необходимости "
+"отредактируйте."
+
+#: documents/context.py:17 documents/templatetags/doclingo.py:66
+#, python-format
+msgid "Machine translation (%s)"
+msgstr "Машинный перевод (%s)"
+
+#: documents/context.py:17 documents/templatetags/doclingo.py:22
+msgid "Corrected by reviewer"
+msgstr "Исправлено проверяющим"
+
+#: documents/context.py:18
+msgid "Nothing left to check."
+msgstr "Проверять больше нечего."
+
+#: documents/context.py:18
+msgid "Everything is checked. You can send it on now."
+msgstr "Всё проверено. Можно передавать дальше."
+
+#: documents/context.py:19 documents/templates/documents/detail.html:229
+msgid "item left to check"
+msgstr "на проверку"
+
+#: documents/context.py:19 documents/templates/documents/detail.html:229
+msgid "items left to check"
+msgstr "на проверку"
+
+#: documents/context.py:20
+msgid "Link copied"
+msgstr "Ссылка скопирована"
+
+#: documents/context.py:20
+msgid "Copy failed — select the link manually"
+msgstr "Не удалось скопировать — выделите ссылку вручную"
+
+#: documents/context.py:21
+msgid "Uploading…"
+msgstr "Загрузка…"
+
+#: documents/context.py:21
+msgid "Reading the document…"
+msgstr "Документ распознаётся…"
+
+#: documents/context.py:21 documents/templates/documents/new.html:70
+msgid "Upload and translate"
+msgstr "Загрузить и перевести"
+
+#: documents/context.py:22
+msgid "Upload failed. Check your connection and try again."
+msgstr "Загрузка не удалась. Проверьте подключение и попробуйте ещё раз."
+
+#: documents/context.py:23
+msgid "This file type can't be read. Use PDF, JPG, PNG or TIFF."
+msgstr "Этот тип файла не читается. Используйте PDF, JPG, PNG или TIFF."
+
+#: documents/context.py:24
+msgid ""
+"This file is larger than 20 MB. Export a smaller PDF or take a photo "
+"instead."
+msgstr ""
+"Файл больше 20 МБ. Сохраните PDF меньшего размера или сфотографируйте "
+"документ."
+
+#: documents/context.py:25
+#, python-format
+msgid "%s — ready"
+msgstr "%s — готов"
+
+#: documents/context.py:25 documents/forms.py:37
+msgid "Choose two different languages."
+msgstr "Выберите два разных языка."
+
+#: documents/context.py:26 documents/templates/documents/detail.html:68
+#: documents/templates/documents/detail_client.html:36
+msgid "Waiting for a worker"
+msgstr "Ожидает обработки"
+
+#: documents/context.py:26
+msgid "No matches. Try a file name or a certificate number."
+msgstr "Ничего не найдено. Попробуйте имя файла или номер сертификата."
+
+#: documents/context.py:27
+msgid "Go to"
+msgstr "Перейти"
+
+#: documents/context.py:27 documents/templates/documents/base.html:91
+msgid "Documents"
+msgstr "Документы"
+
+#: documents/context.py:27
+msgid "Settings"
+msgstr "Настройки"
+
+#: documents/context.py:27 documents/templates/documents/base.html:94
+msgid "Verify"
+msgstr "Проверка"
+
+#: documents/context.py:28
+#, python-format
+msgid "Verify certificate %s"
+msgstr "Проверить сертификат %s"
+
+#: documents/context.py:28
+msgid "Switch to light theme"
+msgstr "Светлая тема"
+
+#: documents/context.py:29
+msgid "Switch to dark theme"
+msgstr "Тёмная тема"
+
+#: documents/context.py:29
+msgid "checked"
+msgstr "проверено"
+
+#: documents/context.py:29
+msgid "Please write a reason."
+msgstr "Пожалуйста, укажите причину."
+
+#: documents/context.py:39 documents/templates/documents/detail.html:16
+#: documents/templates/documents/queue.html:53
+msgid "Notary"
+msgstr "Нотариус"
+
+#: documents/context.py:39
+msgid "Sworn translator"
+msgstr "Присяжный переводчик"
+
+#: documents/context.py:39
+msgid "Client"
+msgstr "Клиент"
+
+#: documents/context.py:40 documents/templates/documents/base.html:38
+#: documents/templates/documents/verify.html:2
+msgid "Verify a certificate"
+msgstr "Проверить сертификат"
+
+#: documents/context.py:40
+msgid "public check"
+msgstr "открытая проверка"
+
+#: documents/context.py:42 documents/templates/documents/base.html:45
+#: documents/templates/documents/index.html:25
+#: documents/templates/documents/new.html:2
+msgid "New translation"
+msgstr "Новый перевод"
+
+#: documents/context.py:42
+msgid "upload"
+msgstr "загрузка"
+
+#: documents/context.py:43 documents/templates/documents/base.html:32
+#: documents/templates/documents/detail_client.html:7
+#: documents/templates/documents/index.html:2
+#: documents/templates/documents/index.html:22
+#: documents/templates/documents/new.html:6
+msgid "My translations"
+msgstr "Мои переводы"
+
+#: documents/context.py:43 documents/templates/documents/base.html:35
+#: documents/templates/documents/index.html:2
+#: documents/templates/documents/index.html:22
+msgid "All documents"
+msgstr "Все документы"
+
+#: documents/context.py:43
+msgid "list"
+msgstr "список"
+
+#: documents/context.py:46 documents/templates/documents/base.html:34
+#: documents/templates/documents/detail.html:7
+#: documents/templates/documents/queue.html:2
+#: documents/templates/documents/queue.html:6
+msgid "Review queue"
+msgstr "Очередь проверки"
+
+#: documents/context.py:46
+msgid "work"
+msgstr "работа"
+
+#: documents/context.py:48
+msgid "Administration"
+msgstr "Администрирование"
+
+#: documents/context.py:51
+msgid "glossary only"
+msgstr "только глоссарий"
+
+#: documents/forms.py:29
+#, python-format
+msgid "This file type (%s) can't be read. Use PDF, JPG, PNG or TIFF."
+msgstr "Этот тип файла (%s) не читается. Используйте PDF, JPG, PNG или TIFF."
+
+#: documents/forms.py:31
+msgid "This file is larger than 20 MB."
+msgstr "Файл больше 20 МБ."
+
+#: documents/models.py:27
+msgid "English"
+msgstr "Английский"
+
+#: documents/models.py:28
+msgid "Armenian"
+msgstr "Армянский"
+
+#: documents/models.py:29
+msgid "Russian"
+msgstr "Русский"
+
+#: documents/models.py:30
+msgid "French"
+msgstr "Французский"
+
+#: documents/models.py:31
+msgid "German"
+msgstr "Немецкий"
+
+#: documents/models.py:36
+msgid "Queued"
+msgstr "В очереди"
+
+#: documents/models.py:37
+msgid "Processing"
+msgstr "Обработка"
+
+#: documents/models.py:38
+msgid "Awaiting translator"
+msgstr "Ждёт переводчика"
+
+#: documents/models.py:39
+msgid "Translator reviewing"
+msgstr "Проверяет переводчик"
+
+#: documents/models.py:40
+msgid "Awaiting notary"
+msgstr "Ждёт нотариуса"
+
+#: documents/models.py:41
+msgid "Notary reviewing"
+msgstr "Проверяет нотариус"
+
+#: documents/models.py:42 documents/templates/documents/index.html:58
+msgid "Certified"
+msgstr "Заверено"
+
+#: documents/models.py:43
+msgid "Rejected"
+msgstr "Отклонено"
+
+#: documents/models.py:44
+msgid "Certificate revoked"
+msgstr "Сертификат отозван"
+
+#: documents/models.py:45 documents/templates/documents/_card.html:8
+msgid "Failed"
+msgstr "Ошибка"
+
+#: documents/models.py:49
+msgid "Standard (48 h)"
+msgstr "Обычный (48 ч)"
+
+#: documents/models.py:50
+msgid "Express (12 h)"
+msgstr "Срочный (12 ч)"
+
+#: documents/services/taxonomy.py:362
+msgid "Recognise automatically"
+msgstr "Определить автоматически"
+
+#: documents/services/workflow.py:96
+#, python-format
+msgid "You can't do “%(action)s” while the document is “%(status)s”."
+msgstr ""
+"Действие «%(action)s» недоступно, пока документ в статусе «%(status)s»."
+
+#: documents/services/workflow.py:99
+msgid "Only a notary can do that"
+msgstr "Это может сделать только нотариус"
+
+#: documents/services/workflow.py:100
+msgid "Only a sworn translator can do that"
+msgstr "Это может сделать только присяжный переводчик"
+
+#: documents/services/workflow.py:101
+msgid "Only a translator or a notary can do that"
+msgstr "Это может сделать только переводчик или нотариус"
+
+#: documents/services/workflow.py:103
+msgid "Only the translator who claimed this document can do that"
+msgstr "Это может сделать только переводчик, взявший документ"
+
+#: documents/services/workflow.py:105
+msgid "Only the notary who claimed this document can do that"
+msgstr "Это может сделать только нотариус, взявший документ"
+
+#: documents/services/workflow.py:107
+msgid "Four-eyes rule: the translator of a document cannot also certify it"
+msgstr "Правило «четырёх глаз»: переводчик документа не может его заверить"
+
+#: documents/services/workflow.py:109
+msgid "Please write a reason for this decision."
+msgstr "Пожалуйста, укажите причину этого решения."
+
+#: documents/services/workflow.py:116
+#, python-format
+msgid "%d highlighted item must be corrected or marked as correct"
+msgid_plural "%d highlighted items must be corrected or marked as correct"
+msgstr[0] "%d выделенный пункт нужно исправить или отметить как верный"
+msgstr[1] "%d выделенных пункта нужно исправить или отметить как верные"
+msgstr[2] "%d выделенных пунктов нужно исправить или отметить как верные"
+msgstr[3] "%d выделенных пунктов нужно исправить или отметить как верные"
+
+#: documents/services/workflow.py:120
+#, python-format
+msgid "%d required field has no translation"
+msgid_plural "%d required fields have no translation"
+msgstr[0] "У %d обязательного поля нет перевода"
+msgstr[1] "У %d обязательных полей нет перевода"
+msgstr[2] "У %d обязательных полей нет перевода"
+msgstr[3] "У %d обязательных полей нет перевода"
+
+#: documents/templates/documents/_card.html:5
+#: documents/templates/documents/detail.html:13
+#: documents/templates/documents/detail_client.html:12
+#: documents/templates/documents/index.html:61
+#: documents/templates/documents/new.html:60
+msgid "Express"
+msgstr "Срочно"
+
+#: documents/templates/documents/_card.html:7
+#, python-format
+msgid "%(n)s to check"
+msgid_plural "%(n)s to check"
+msgstr[0] "%(n)s на проверку"
+msgstr[1] "%(n)s на проверку"
+msgstr[2] "%(n)s на проверку"
+msgstr[3] "%(n)s на проверку"
+
+#: documents/templates/documents/_card.html:11
+#, python-format
+msgid "%(t)s late"
+msgstr "просрочено на %(t)s"
+
+#: documents/templates/documents/_card.html:11
+#, python-format
+msgid "%(t)s left"
+msgstr "осталось %(t)s"
+
+#: documents/templates/documents/_seal.html:12
+msgid "REVOKED"
+msgstr "ОТОЗВАН"
+
+#: documents/templates/documents/_seal.html:12
+msgid "VOID"
+msgstr "НЕДЕЙСТВИТЕЛЕН"
+
+#: documents/templates/documents/base.html:7
+msgid ""
+"Certified translations of official documents, checked by a sworn translator "
+"and signed by a notary."
+msgstr ""
+"Заверенные переводы официальных документов: проверены присяжным переводчиком"
+" и подписаны нотариусом."
+
+#: documents/templates/documents/base.html:20
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#: documents/templates/documents/base.html:25
+msgid "DocLingo home"
+msgstr "Главная DocLingo"
+
+#: documents/templates/documents/base.html:29
+#: documents/templates/documents/base.html:86
+msgid "Main"
+msgstr "Основное"
+
+#: documents/templates/documents/base.html:39
+msgid "Admin"
+msgstr "Админка"
+
+#: documents/templates/documents/base.html:46
+#: documents/templates/documents/base.html:95
+#: documents/templates/documents/base.html:100
+#: documents/templates/documents/base.html:102
+msgid "Search"
+msgstr "Поиск"
+
+#: documents/templates/documents/base.html:53
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+#: documents/templates/documents/base.html:58
+msgid "Change"
+msgstr "Сменить"
+
+#: documents/templates/documents/base.html:60
+msgid "Switch between light and dark theme"
+msgstr "Переключить светлую и тёмную тему"
+
+#: documents/templates/documents/base.html:60
+msgid "Light / dark"
+msgstr "Светлая / тёмная"
+
+#: documents/templates/documents/base.html:65
+#, python-format
+msgid "Account: %(name)s"
+msgstr "Аккаунт: %(name)s"
+
+#: documents/templates/documents/base.html:68
+msgid "Sign out"
+msgstr "Выйти"
+
+#: documents/templates/documents/base.html:72
+#: documents/templates/documents/login.html:2
+#: documents/templates/documents/login.html:11
+#: documents/templates/documents/login.html:20
+#: documents/templates/documents/signup.html:12
+msgid "Sign in"
+msgstr "Войти"
+
+#: documents/templates/documents/base.html:81
+#, python-format
+msgid "Machine translation: %(engine)s"
+msgstr "Машинный перевод: %(engine)s"
+
+#: documents/templates/documents/base.html:82
+#: documents/templates/documents/base.html:108
+msgid "Keyboard shortcuts"
+msgstr "Горячие клавиши"
+
+#: documents/templates/documents/base.html:88
+msgid "Translations"
+msgstr "Переводы"
+
+#: documents/templates/documents/base.html:90
+msgid "Queue"
+msgstr "Очередь"
+
+#: documents/templates/documents/base.html:93
+msgid "New"
+msgstr "Новый"
+
+#: documents/templates/documents/base.html:102
+msgid "Search documents, or type a certificate number"
+msgstr "Ищите документы или введите номер сертификата"
+
+#: documents/templates/documents/base.html:104
+msgid "move"
+msgstr "выбор"
+
+#: documents/templates/documents/base.html:104
+msgid "open"
+msgstr "открыть"
+
+#: documents/templates/documents/base.html:104
+msgid "close"
+msgstr "закрыть"
+
+#: documents/templates/documents/base.html:110
+#: documents/templates/documents/new.html:24
+msgid "or"
+msgstr "или"
+
+#: documents/templates/documents/base.html:110
+msgid "Search documents"
+msgstr "Поиск документов"
+
+#: documents/templates/documents/base.html:112
+msgid "Next / previous item to check"
+msgstr "Следующий / предыдущий пункт для проверки"
+
+#: documents/templates/documents/base.html:113
+msgid "Mark the current item as correct and move on"
+msgstr "Отметить пункт как верный и перейти дальше"
+
+#: documents/templates/documents/base.html:114
+msgid "Edit the current item"
+msgstr "Редактировать текущий пункт"
+
+#: documents/templates/documents/base.html:115
+msgid "Switch tab: check, final document, history"
+msgstr "Вкладки: проверка, итоговый документ, история"
+
+#: documents/templates/documents/base.html:117
+msgid "Light / dark theme"
+msgstr "Светлая / тёмная тема"
+
+#: documents/templates/documents/base.html:119
+msgid "Close"
+msgstr "Закрыть"
+
+#: documents/templates/documents/detail.html:8
+msgid "Reading the document"
+msgstr "Документ распознаётся"
+
+#: documents/templates/documents/detail.html:8
+#: documents/templates/documents/detail_client.html:8
+#: documents/templates/documents/index.html:49
+#: documents/templates/documents/queue.html:53
+msgid "Document"
+msgstr "Документ"
+
+#: documents/templates/documents/detail.html:14
+msgid "Due"
+msgstr "Срок"
+
+#: documents/templates/documents/detail.html:15
+msgid "Translator"
+msgstr "Переводчик"
+
+#: documents/templates/documents/detail.html:17
+#: documents/templates/documents/detail_client.html:13
+msgid "Reference"
+msgstr "Номер дела"
+
+#: documents/templates/documents/detail.html:32
+msgid "More"
+msgstr "Ещё"
+
+#: documents/templates/documents/detail.html:35
+msgid "Download"
+msgstr "Скачать"
+
+#: documents/templates/documents/detail.html:36
+msgid "Translation (PDF)"
+msgstr "Перевод (PDF)"
+
+#: documents/templates/documents/detail.html:36
+msgid "draft"
+msgstr "черновик"
+
+#: documents/templates/documents/detail.html:37
+msgid "Translation (Word)"
+msgstr "Перевод (Word)"
+
+#: documents/templates/documents/detail.html:38
+msgid "Side by side (PDF)"
+msgstr "Рядом с оригиналом (PDF)"
+
+#: documents/templates/documents/detail.html:39
+msgid "Data (JSON)"
+msgstr "Данные (JSON)"
+
+#: documents/templates/documents/detail.html:41
+msgid "Workflow"
+msgstr "Этапы"
+
+#: documents/templates/documents/detail.html:55
+msgid "Before this can move on:"
+msgstr "Прежде чем передать дальше:"
+
+#: documents/templates/documents/detail.html:58
+msgid "Claim this document to start correcting the machine translation."
+msgstr "Возьмите документ, чтобы начать исправлять машинный перевод."
+
+#: documents/templates/documents/detail.html:60
+msgid "The translator has finished. A notary can claim it for certification."
+msgstr "Переводчик закончил. Нотариус может взять документ на заверение."
+
+#: documents/templates/documents/detail.html:62
+#: documents/templates/documents/detail_client.html:25
+msgid "Reason given:"
+msgstr "Указанная причина:"
+
+#: documents/templates/documents/detail.html:66
+#: documents/templates/documents/detail_client.html:34
+msgid "Reading progress"
+msgstr "Ход распознавания"
+
+#: documents/templates/documents/detail.html:72
+msgid "Processing failed:"
+msgstr "Ошибка обработки:"
+
+#: documents/templates/documents/detail.html:78
+#: documents/templates/documents/detail_client.html:62
+#: documents/templates/documents/verify.html:24 documents/views.py:168
+msgid "This certificate was revoked"
+msgstr "Этот сертификат отозван"
+
+#: documents/templates/documents/detail.html:78
+msgid "Certified and digitally signed"
+msgstr "Заверено и подписано электронной подписью"
+
+#: documents/templates/documents/detail.html:81
+#: documents/templates/documents/queue.html:53
+#: documents/templates/documents/verify.html:45
+msgid "Certificate"
+msgstr "Сертификат"
+
+#: documents/templates/documents/detail.html:82
+msgid "Signed by"
+msgstr "Подписал"
+
+#: documents/templates/documents/detail.html:83
+#: documents/templates/documents/verify.html:47
+msgid "Notary key"
+msgstr "Ключ нотариуса"
+
+#: documents/templates/documents/detail.html:86
+#: documents/templates/documents/detail_client.html:72
+#: documents/templates/documents/index.html:67
+msgid "Download PDF"
+msgstr "Скачать PDF"
+
+#: documents/templates/documents/detail.html:87
+#: documents/templates/documents/detail_client.html:80
+msgid "Open the verification page"
+msgstr "Открыть страницу проверки"
+
+#: documents/templates/documents/detail.html:88
+#: documents/templates/documents/detail_client.html:81
+msgid "Copy verification link"
+msgstr "Копировать ссылку для проверки"
+
+#: documents/templates/documents/detail.html:96
+msgid "Workspace"
+msgstr "Рабочая область"
+
+#: documents/templates/documents/detail.html:97
+msgid "Check translation"
+msgstr "Проверка перевода"
+
+#: documents/templates/documents/detail.html:98
+msgid "Final document"
+msgstr "Итоговый документ"
+
+#: documents/templates/documents/detail.html:99
+#: documents/templates/documents/detail.html:200
+#: documents/templates/documents/verify.html:58
+msgid "History"
+msgstr "История"
+
+#: documents/templates/documents/detail.html:105
+#: documents/templates/documents/detail.html:182
+msgid "Original document"
+msgstr "Оригинал документа"
+
+#: documents/templates/documents/detail.html:107
+#: documents/templates/documents/detail.html:183
+msgid "Original"
+msgstr "Оригинал"
+
+#: documents/templates/documents/detail.html:108
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: documents/templates/documents/detail.html:109
+msgid "Zoom out"
+msgstr "Уменьшить"
+
+#: documents/templates/documents/detail.html:111
+msgid "Zoom in"
+msgstr "Увеличить"
+
+#: documents/templates/documents/detail.html:114
+#: documents/templates/documents/detail.html:184
+msgid "Original pages, scrollable"
+msgstr "Страницы оригинала, прокручиваемые"
+
+#: documents/templates/documents/detail.html:118
+#: documents/templates/documents/detail.html:185
+#, python-format
+msgid "Page %(n)s of the original"
+msgstr "Страница %(n)s оригинала"
+
+#: documents/templates/documents/detail.html:125
+#, python-format
+msgid "Text recognition confidence %(c)s%%."
+msgstr "Уверенность распознавания %(c)s%%."
+
+#: documents/templates/documents/detail.html:125
+msgid "Photo flattened."
+msgstr "Фото выровнено."
+
+#: documents/templates/documents/detail.html:125
+#, python-format
+msgid "Straightened by %(d)s°."
+msgstr "Наклон исправлен на %(d)s°."
+
+#: documents/templates/documents/detail.html:128
+msgid "Translation, in reading order"
+msgstr "Перевод в порядке чтения"
+
+#: documents/templates/documents/detail.html:130
+#: documents/templates/documents/index.html:30
+#: documents/templates/documents/login.html:18
+msgid "Show"
+msgstr "Показать"
+
+#: documents/templates/documents/detail.html:131
+msgid "To check"
+msgstr "На проверку"
+
+#: documents/templates/documents/detail.html:132 documents/views.py:112
+msgid "All"
+msgstr "Все"
+
+#: documents/templates/documents/detail.html:134
+msgid "Changes save automatically"
+msgstr "Изменения сохраняются автоматически"
+
+#: documents/templates/documents/detail.html:145
+msgid "required"
+msgstr "обязательно"
+
+#: documents/templates/documents/detail.html:146
+#: documents/templates/documents/detail.html:158
+#, python-format
+msgid "p. %(n)s"
+msgstr "с. %(n)s"
+
+#: documents/templates/documents/detail.html:148
+#, python-format
+msgid "%(c)s%% sure"
+msgstr "уверенность %(c)s%%"
+
+#: documents/templates/documents/detail.html:149
+#, python-format
+msgid "Translation of %(l)s"
+msgstr "Перевод поля «%(l)s»"
+
+#: documents/templates/documents/detail.html:152
+msgid "Needs a human check"
+msgstr "Нужна проверка человеком"
+
+#: documents/templates/documents/detail.html:153
+#: documents/templates/documents/detail.html:164
+#: documents/templates/documents/detail.html:233
+msgid "Correct"
+msgstr "Верно"
+
+#: documents/templates/documents/detail.html:154
+msgid "Corrected by a reviewer. Machine suggested:"
+msgstr "Исправлено проверяющим. Машина предлагала:"
+
+#: documents/templates/documents/detail.html:155
+msgid "How it was read"
+msgstr "Как распознано"
+
+#: documents/templates/documents/detail.html:155
+msgid "How it was translated"
+msgstr "Как переведено"
+
+#: documents/templates/documents/detail.html:156
+#: documents/templates/documents/detail.html:166
+msgid "Translate again"
+msgstr "Перевести заново"
+
+#: documents/templates/documents/detail.html:158
+msgid "Paragraph"
+msgstr "Абзац"
+
+#: documents/templates/documents/detail.html:158
+msgid "Text"
+msgstr "Текст"
+
+#: documents/templates/documents/detail.html:160
+#: documents/templates/documents/detail_client.html:95
+msgid "Translation"
+msgstr "Перевод"
+
+#: documents/templates/documents/detail.html:163
+msgid "No translation found — please translate"
+msgstr "Перевод не найден — переведите, пожалуйста"
+
+#: documents/templates/documents/detail.html:163
+msgid "Check this text"
+msgstr "Проверьте этот текст"
+
+#: documents/templates/documents/detail.html:170
+msgid "No text was found on this document."
+msgstr "В документе не найден текст."
+
+#: documents/templates/documents/detail.html:172
+msgid "Nothing left to check. Switch to “All” to see every line."
+msgstr "Проверять больше нечего. Выберите «Все», чтобы увидеть все строки."
+
+#: documents/templates/documents/detail.html:173
+msgid "Save corrections"
+msgstr "Сохранить исправления"
+
+#: documents/templates/documents/detail.html:188
+msgid "Final translation"
+msgstr "Итоговый перевод"
+
+#: documents/templates/documents/detail.html:189
+msgid "Translation as the client receives it"
+msgstr "Перевод в том виде, в каком его получит клиент"
+
+#: documents/templates/documents/detail.html:189
+msgid "certified"
+msgstr "заверен"
+
+#: documents/templates/documents/detail.html:189
+msgid "draft until certified"
+msgstr "черновик до заверения"
+
+#: documents/templates/documents/detail.html:190
+msgid "Final translation (PDF)"
+msgstr "Итоговый перевод (PDF)"
+
+#: documents/templates/documents/detail.html:191
+msgid "Reflects saved corrections. Preview not showing?"
+msgstr "С учётом сохранённых исправлений. Не отображается?"
+
+#: documents/templates/documents/detail.html:191
+#: documents/templates/documents/detail_client.html:102
+msgid "Open it in a new tab"
+msgstr "Откройте в новой вкладке"
+
+#: documents/templates/documents/detail.html:201
+msgid ""
+"Each entry contains the fingerprint of the previous one, so edits or "
+"deletions would be detected"
+msgstr ""
+"Каждая запись содержит отпечаток предыдущей, поэтому любые правки или "
+"удаления будут обнаружены"
+
+#: documents/templates/documents/detail.html:203
+msgid "Tamper-evident log intact"
+msgstr "Защищённый журнал не нарушен"
+
+#: documents/templates/documents/detail.html:204
+#, python-format
+msgid "Log was altered at entry %(n)s"
+msgstr "Журнал изменён в записи %(n)s"
+
+#: documents/templates/documents/detail.html:211
+msgid "SHA-256 of this entry"
+msgstr "SHA-256 этой записи"
+
+#: documents/templates/documents/detail.html:216
+#, python-format
+msgid "Processing time, %(ms)s ms"
+msgstr "Время обработки: %(ms)s мс"
+
+#: documents/templates/documents/detail.html:217
+msgid "Processing time by stage"
+msgstr "Время обработки по этапам"
+
+#: documents/templates/documents/detail.html:224
+msgid "There is nothing to review: the file could not be read."
+msgstr "Проверять нечего: файл не удалось прочитать."
+
+#: documents/templates/documents/detail.html:228
+msgid "Review assistant"
+msgstr "Помощник проверки"
+
+#: documents/templates/documents/detail.html:231
+msgid "Previous"
+msgstr "Назад"
+
+#: documents/templates/documents/detail.html:232
+msgid "Next"
+msgstr "Далее"
+
+#: documents/templates/documents/detail.html:234
+msgid "Edit"
+msgstr "Изменить"
+
+#: documents/templates/documents/detail.html:250
+msgid "The translator will see your note and the document returns to them."
+msgstr "Переводчик увидит вашу заметку, и документ вернётся к нему."
+
+#: documents/templates/documents/detail.html:250
+msgid ""
+"The client is told the document can't be certified and sees your reason. "
+"This ends the job."
+msgstr ""
+"Клиент узнает, что документ нельзя заверить, и увидит вашу причину. Работа "
+"будет завершена."
+
+#: documents/templates/documents/detail.html:250
+msgid ""
+"The verification page will show the certificate as revoked, with your "
+"reason. This can't be undone."
+msgstr ""
+"Страница проверки покажет сертификат как отозванный с вашей причиной. Это "
+"нельзя отменить."
+
+#: documents/templates/documents/detail.html:251
+msgid "Reason"
+msgstr "Причина"
+
+#: documents/templates/documents/detail.html:254
+#: documents/templates/documents/detail.html:271
+msgid "Cancel"
+msgstr "Отмена"
+
+#: documents/templates/documents/detail.html:264
+msgid "Certify and sign this translation"
+msgstr "Заверить и подписать перевод"
+
+#: documents/templates/documents/detail.html:265
+msgid ""
+"Your notary key signs the translation, the original file and the history. "
+"The certificate can be revoked later, but not edited."
+msgstr ""
+"Ваш ключ нотариуса подписывает перевод, исходный файл и историю. Сертификат "
+"можно позже отозвать, но не изменить."
+
+#: documents/templates/documents/detail.html:267
+msgid "I compared the translation with the original document"
+msgstr "Я сверил(а) перевод с оригиналом документа"
+
+#: documents/templates/documents/detail.html:268
+msgid "Names, dates and document numbers match the original"
+msgstr "Имена, даты и номера документов совпадают с оригиналом"
+
+#: documents/templates/documents/detail.html:272
+msgid "Certify & sign"
+msgstr "Заверить и подписать"
+
+#: documents/templates/documents/detail_client.html:8
+msgid "Reading your document"
+msgstr "Распознаём ваш документ"
+
+#: documents/templates/documents/detail_client.html:29
+msgid "Expected by"
+msgstr "Ожидается к"
+
+#: documents/templates/documents/detail_client.html:41
+msgid "Progress"
+msgstr "Ход работы"
+
+#: documents/templates/documents/detail_client.html:42
+msgid "Uploaded"
+msgstr "Загружено"
+
+#: documents/templates/documents/detail_client.html:43
+msgid "Read and translated"
+msgstr "Распознано и переведено"
+
+#: documents/templates/documents/detail_client.html:43
+msgid "automatic"
+msgstr "автоматически"
+
+#: documents/templates/documents/detail_client.html:44
+msgid "Translator check"
+msgstr "Проверка переводчиком"
+
+#: documents/templates/documents/detail_client.html:44
+msgid "sworn translator"
+msgstr "присяжный переводчик"
+
+#: documents/templates/documents/detail_client.html:45
+msgid "Notary signature"
+msgstr "Подпись нотариуса"
+
+#: documents/templates/documents/detail_client.html:45
+msgid "certification"
+msgstr "заверение"
+
+#: documents/templates/documents/detail_client.html:46 documents/views.py:112
+msgid "Ready"
+msgstr "Готово"
+
+#: documents/templates/documents/detail_client.html:46
+msgid "PDF and Word"
+msgstr "PDF и Word"
+
+#: documents/templates/documents/detail_client.html:52
+msgid "Upload a new file"
+msgstr "Загрузить новый файл"
+
+#: documents/templates/documents/detail_client.html:62
+msgid "Download your certified translation"
+msgstr "Скачайте заверенный перевод"
+
+#: documents/templates/documents/detail_client.html:65
+msgid ""
+"Don't use the downloaded files any more. Upload the document again for a new"
+" certified translation."
+msgstr ""
+"Больше не используйте скачанные файлы. Загрузите документ снова, чтобы "
+"получить новый заверенный перевод."
+
+#: documents/templates/documents/detail_client.html:67
+#, python-format
+msgid "Signed by notary %(name)s on %(date)s."
+msgstr "Подписано нотариусом %(name)s %(date)s."
+
+#: documents/templates/documents/detail_client.html:68
+msgid ""
+"Print the PDF or send it as it is — the QR code on it lets anyone confirm "
+"it's genuine."
+msgstr ""
+"Распечатайте PDF или отправьте как есть — по QR-коду любой может убедиться в"
+" его подлинности."
+
+#: documents/templates/documents/detail_client.html:73
+msgid "Word file"
+msgstr "Файл Word"
+
+#: documents/templates/documents/detail_client.html:77
+#: documents/templates/documents/verify.html:8
+msgid "Certificate number"
+msgstr "Номер сертификата"
+
+#: documents/templates/documents/detail_client.html:90
+#: documents/templates/documents/detail_client.html:94
+msgid "Preview"
+msgstr "Предпросмотр"
+
+#: documents/templates/documents/detail_client.html:90
+msgid "Preview of the translation"
+msgstr "Предпросмотр перевода"
+
+#: documents/templates/documents/detail_client.html:91
+msgid ""
+"Marked as a draft until the notary signs it. You'll be able to download it "
+"then."
+msgstr ""
+"До подписи нотариуса помечено как черновик. После подписи его можно будет "
+"скачать."
+
+#: documents/templates/documents/detail_client.html:96
+msgid "Your original"
+msgstr "Ваш оригинал"
+
+#: documents/templates/documents/detail_client.html:100
+msgid "Translation preview"
+msgstr "Предпросмотр перевода"
+
+#: documents/templates/documents/detail_client.html:102
+msgid "Preview not showing?"
+msgstr "Предпросмотр не отображается?"
+
+#: documents/templates/documents/detail_client.html:106
+#, python-format
+msgid "Page %(n)s of your original"
+msgstr "Страница %(n)s вашего оригинала"
+
+#: documents/templates/documents/detail_client.html:106
+#, python-format
+msgid "Page %(n)s"
+msgstr "Страница %(n)s"
+
+#: documents/templates/documents/detail_client.html:112
+msgid "Reading your document…"
+msgstr "Распознаём ваш документ…"
+
+#: documents/templates/documents/detail_client.html:116
+msgid "Activity"
+msgstr "События"
+
+#: documents/templates/documents/index.html:8
+msgid "Certified translation"
+msgstr "Заверенный перевод"
+
+#: documents/templates/documents/index.html:9
+msgid "Translate an official document in three steps"
+msgstr "Перевод официального документа за три шага"
+
+#: documents/templates/documents/index.html:10
+msgid ""
+"Upload a scan or a phone photo. A sworn translator checks every line, a "
+"notary signs it, and you download a certified PDF that anyone can verify by "
+"scanning its QR code."
+msgstr ""
+"Загрузите скан или фото с телефона. Присяжный переводчик проверит каждую "
+"строку, нотариус подпишет, а вы скачаете заверенный PDF, который любой может"
+" проверить по QR-коду."
+
+#: documents/templates/documents/index.html:11
+msgid "Start a translation"
+msgstr "Начать перевод"
+
+#: documents/templates/documents/index.html:14
+msgid "Upload"
+msgstr "Загрузите"
+
+#: documents/templates/documents/index.html:14
+msgid ""
+"Passport, ID card, birth or marriage certificate, property deed — PDF or "
+"photo."
+msgstr ""
+"Паспорт, удостоверение личности, свидетельство о рождении или браке, "
+"документ о собственности — PDF или фото."
+
+#: documents/templates/documents/index.html:15
+msgid "We check it"
+msgstr "Мы проверяем"
+
+#: documents/templates/documents/index.html:15
+msgid ""
+"The text is read and translated, then a sworn translator corrects names, "
+"dates and terms."
+msgstr ""
+"Текст распознаётся и переводится, затем присяжный переводчик исправляет "
+"имена, даты и термины."
+
+#: documents/templates/documents/index.html:16
+msgid "Notary signs"
+msgstr "Нотариус подписывает"
+
+#: documents/templates/documents/index.html:16
+msgid ""
+"You get a certified PDF and Word file, with a QR code for verification."
+msgstr "Вы получаете заверенный PDF и файл Word с QR-кодом для проверки."
+
+#: documents/templates/documents/index.html:23
+msgid "Every document on this service, newest first."
+msgstr "Все документы сервиса, новые сверху."
+
+#: documents/templates/documents/index.html:23
+msgid "Follow each document from upload to certified translation."
+msgstr "Следите за каждым документом от загрузки до заверенного перевода."
+
+#: documents/templates/documents/index.html:36
+msgid "Search by file name, reference or certificate number"
+msgstr "Поиск по имени файла, номеру дела или сертификата"
+
+#: documents/templates/documents/index.html:37
+msgid "File name, reference or certificate"
+msgstr "Имя файла, номер дела или сертификата"
+
+#: documents/templates/documents/index.html:59
+msgid "Needs your attention"
+msgstr "Требует вашего внимания"
+
+#: documents/templates/documents/index.html:60
+#: documents/templates/documents/new.html:56
+#: documents/templates/documents/new.html:62
+msgid "Ready by"
+msgstr "Готово к"
+
+#: documents/templates/documents/index.html:74
+msgid "No documents match."
+msgstr "Подходящих документов нет."
+
+#: documents/templates/documents/index.html:75
+msgid "Show all documents"
+msgstr "Показать все документы"
+
+#: documents/templates/documents/index.html:75
+msgid "Nothing has been uploaded yet."
+msgstr "Пока ничего не загружено."
+
+#: documents/templates/documents/login.html:7
+msgid ""
+"Official documents, translated and signed by people who are accountable for "
+"them."
+msgstr ""
+"Официальные документы, переведённые и подписанные людьми, которые за них "
+"отвечают."
+
+#: documents/templates/documents/login.html:12
+msgid "New here?"
+msgstr "Впервые здесь?"
+
+#: documents/templates/documents/login.html:12
+msgid "Create a client account"
+msgstr "Создайте аккаунт клиента"
+
+#: documents/templates/documents/login.html:14
+msgid "That username and password don't match. Check them and try again."
+msgstr "Имя пользователя и пароль не совпадают. Проверьте и попробуйте снова."
+
+#: documents/templates/documents/login.html:15
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: documents/templates/documents/login.html:16
+msgid "Password"
+msgstr "Пароль"
+
+#: documents/templates/documents/login.html:23
+msgid "Demo accounts — the password is the same as the name:"
+msgstr "Демо-аккаунты — пароль совпадает с именем:"
+
+#: documents/templates/documents/login.html:26
+msgid "Check a certificate without signing in"
+msgstr "Проверить сертификат без входа"
+
+#: documents/templates/documents/new.html:7
+msgid "New certified translation"
+msgstr "Новый заверенный перевод"
+
+#: documents/templates/documents/new.html:8
+msgid ""
+"Three short steps. You can follow the progress afterwards and download the "
+"result here."
+msgstr ""
+"Три коротких шага. Потом здесь можно следить за ходом работы и скачать "
+"результат."
+
+#: documents/templates/documents/new.html:18
+msgid "Your document"
+msgstr "Ваш документ"
+
+#: documents/templates/documents/new.html:23
+msgid "Drop a scan or a photo here"
+msgstr "Перетащите сюда скан или фото"
+
+#: documents/templates/documents/new.html:24
+msgid "choose a file"
+msgstr "выберите файл"
+
+#: documents/templates/documents/new.html:24
+msgid "PDF, JPG, PNG or TIFF, up to 20 MB"
+msgstr "PDF, JPG, PNG или TIFF, до 20 МБ"
+
+#: documents/templates/documents/new.html:31
+msgid ""
+"Take the photo in daylight, flat on a table, with all four corners in the "
+"frame. A slightly crooked photo is fine — it gets straightened."
+msgstr ""
+"Фотографируйте при дневном свете, положив документ на стол, чтобы все четыре"
+" угла были в кадре. Небольшой наклон не страшен — он будет исправлен."
+
+#: documents/templates/documents/new.html:36
+msgid "Languages"
+msgstr "Языки"
+
+#: documents/templates/documents/new.html:39
+msgid "Swap languages"
+msgstr "Поменять языки местами"
+
+#: documents/templates/documents/new.html:46
+msgid "Leave it on automatic: the type is recognised from the page."
+msgstr "Оставьте автоматическое определение: тип распознаётся по странице."
+
+#: documents/templates/documents/new.html:50
+#: documents/templates/documents/new.html:51
+msgid "Turnaround"
+msgstr "Срок"
+
+#: documents/templates/documents/new.html:54
+msgid "Standard"
+msgstr "Обычный"
+
+#: documents/templates/documents/new.html:55
+#, python-format
+msgid "within %(h)s hours"
+msgstr "в течение %(h)s часов"
+
+#: documents/templates/documents/new.html:61
+#, python-format
+msgid "within %(h)s hours, handled first"
+msgstr "в течение %(h)s часов, в первую очередь"
+
+#: documents/templates/documents/new.html:66
+msgid "Optional. Printed nowhere — it only helps you find the document later."
+msgstr ""
+"Необязательно. Нигде не печатается — только помогает потом найти документ."
+
+#: documents/templates/documents/new.html:71
+msgid ""
+"Files are encrypted at rest and deleted after the retention period. Only you"
+" and the assigned translator and notary can see them."
+msgstr ""
+"Файлы хранятся в зашифрованном виде и удаляются по истечении срока хранения."
+" Их видите только вы, назначенный переводчик и нотариус."
+
+#: documents/templates/documents/new.html:77
+msgid "What you will get"
+msgstr "Что вы получите"
+
+#: documents/templates/documents/new.html:79
+msgid "A certified translation as PDF, ready to print or send"
+msgstr "Заверенный перевод в PDF — можно печатать или отправлять"
+
+#: documents/templates/documents/new.html:80
+msgid "The same translation as an editable Word file"
+msgstr "Тот же перевод в редактируемом файле Word"
+
+#: documents/templates/documents/new.html:81
+msgid "Checked line by line by a sworn translator"
+msgstr "Построчная проверка присяжным переводчиком"
+
+#: documents/templates/documents/new.html:82
+msgid "Signed by a notary, with a QR code anyone can scan to verify it"
+msgstr "Подпись нотариуса и QR-код, по которому любой может проверить перевод"
+
+#: documents/templates/documents/new.html:86
+msgid "Documents we recognise"
+msgstr "Распознаваемые документы"
+
+#: documents/templates/documents/new.html:92
+msgid "Checked against the machine-readable zone"
+msgstr "Сверяется с машиночитаемой зоной"
+
+#: documents/templates/documents/new.html:92
+#, python-format
+msgid "%(n)s field"
+msgid_plural "%(n)s fields"
+msgstr[0] "%(n)s поле"
+msgstr[1] "%(n)s поля"
+msgstr[2] "%(n)s полей"
+msgstr[3] "%(n)s полей"
+
+#: documents/templates/documents/new.html:97
+msgid "Any other document"
+msgstr "Любой другой документ"
+
+#: documents/templates/documents/new.html:97
+msgid "Translated paragraph by paragraph."
+msgstr "Переводится по абзацам."
+
+#: documents/templates/documents/queue.html:7
+msgid ""
+"Most urgent first. Documents you are working on are marked with a dark edge."
+msgstr ""
+"Самые срочные сверху. Документы, над которыми вы работаете, отмечены тёмной "
+"полосой."
+
+#: documents/templates/documents/queue.html:12
+msgid "open documents"
+msgstr "открытых документов"
+
+#: documents/templates/documents/queue.html:13
+msgid "past their deadline"
+msgstr "просрочено"
+
+#: documents/templates/documents/queue.html:14
+msgid "certified this week"
+msgstr "заверено за неделю"
+
+#: documents/templates/documents/queue.html:15
+msgid "average recognition confidence"
+msgstr "средняя уверенность распознавания"
+
+#: documents/templates/documents/queue.html:16
+msgid "learned translations"
+msgstr "выученных переводов"
+
+#: documents/templates/documents/queue.html:21
+msgid "Continue where you left off"
+msgstr "Продолжить с того места, где вы остановились"
+
+#: documents/templates/documents/queue.html:28
+msgid "Waiting for a translator"
+msgstr "Ждут переводчика"
+
+#: documents/templates/documents/queue.html:29
+msgid "All caught up."
+msgstr "Всё разобрано."
+
+#: documents/templates/documents/queue.html:32
+msgid "Translator checking"
+msgstr "Проверяет переводчик"
+
+#: documents/templates/documents/queue.html:33
+msgid "Open a document on the left and claim it to start."
+msgstr "Откройте документ слева и возьмите его в работу."
+
+#: documents/templates/documents/queue.html:33
+msgid "No one is checking right now."
+msgstr "Сейчас никто не проверяет."
+
+#: documents/templates/documents/queue.html:36 documents/views.py:161
+msgid "Waiting for a notary"
+msgstr "Ждут нотариуса"
+
+#: documents/templates/documents/queue.html:37
+msgid "Nothing to certify."
+msgstr "Заверять нечего."
+
+#: documents/templates/documents/queue.html:40
+msgid "Notary certifying"
+msgstr "Заверяет нотариус"
+
+#: documents/templates/documents/queue.html:41
+msgid "Claim a document to certify it."
+msgstr "Возьмите документ, чтобы заверить его."
+
+#: documents/templates/documents/queue.html:41
+msgid "No certifications in progress."
+msgstr "Заверений в работе нет."
+
+#: documents/templates/documents/queue.html:44
+msgid "Being read, or failed"
+msgstr "Распознаются или с ошибкой"
+
+#: documents/templates/documents/queue.html:45
+msgid "Nothing being read."
+msgstr "Ничего не распознаётся."
+
+#: documents/templates/documents/queue.html:50
+msgid "Recently certified"
+msgstr "Недавно заверенные"
+
+#: documents/templates/documents/queue.html:50
+msgid "See all"
+msgstr "Все"
+
+#: documents/templates/documents/queue.html:53
+msgid "Status"
+msgstr "Статус"
+
+#: documents/templates/documents/queue.html:53
+msgid "Signed"
+msgstr "Подписано"
+
+#: documents/templates/documents/queue.html:61
+msgid "Certified translations will appear here."
+msgstr "Здесь появятся заверенные переводы."
+
+#: documents/templates/documents/signup.html:2
+#: documents/templates/documents/signup.html:11
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+#: documents/templates/documents/signup.html:7
+msgid ""
+"Upload once. Get a certified translation anyone can verify by scanning it."
+msgstr ""
+"Загрузите один раз. Получите заверенный перевод, который любой может "
+"проверить, отсканировав его."
+
+#: documents/templates/documents/signup.html:12
+msgid "Already have one?"
+msgstr "Уже есть аккаунт?"
+
+#: documents/templates/documents/signup.html:15
+msgid "Requirements"
+msgstr "Требования"
+
+#: documents/templates/documents/signup.html:16
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+#: documents/templates/documents/verify.html:5
+msgid "Check a certified translation"
+msgstr "Проверка заверенного перевода"
+
+#: documents/templates/documents/verify.html:6
+msgid ""
+"Enter the certificate number printed next to the notary's seal, or scan the "
+"QR code. We re-check the notary's signature, the translated text, the "
+"original file and the full history."
+msgstr ""
+"Введите номер сертификата рядом с печатью нотариуса или отсканируйте QR-код."
+" Мы заново проверим подпись нотариуса, текст перевода, исходный файл и всю "
+"историю."
+
+#: documents/templates/documents/verify.html:10
+msgid "Check"
+msgstr "Проверить"
+
+#: documents/templates/documents/verify.html:16
+#, python-format
+msgid "%(number)s was never issued"
+msgstr "Сертификат %(number)s не выдавался"
+
+#: documents/templates/documents/verify.html:17
+msgid ""
+"No certificate with this number exists on this service. Check for typing "
+"mistakes; if the number is right, treat the document as unverified."
+msgstr ""
+"Сертификата с таким номером в сервисе нет. Проверьте опечатки; если номер "
+"верен, считайте документ непроверенным."
+
+#: documents/templates/documents/verify.html:24
+msgid "Valid certified translation"
+msgstr "Действительный заверенный перевод"
+
+#: documents/templates/documents/verify.html:24
+msgid "Verification failed"
+msgstr "Проверка не пройдена"
+
+#: documents/templates/documents/verify.html:25
+#, python-format
+msgid "%(t)s, %(s)s to %(g)s, certified by %(n)s."
+msgstr "%(t)s, %(s)s → %(g)s, заверил(а) %(n)s."
+
+#: documents/templates/documents/verify.html:26
+msgid "Reason:"
+msgstr "Причина:"
+
+#: documents/templates/documents/verify.html:32
+msgid "Do you hold the original document?"
+msgstr "У вас есть оригинал документа?"
+
+#: documents/templates/documents/verify.html:33
+msgid ""
+"Choose the file that was translated. Its fingerprint is compared on the "
+"server; the file is not stored."
+msgstr ""
+"Выберите файл, который переводили. Его отпечаток сравнивается на сервере; "
+"файл не сохраняется."
+
+#: documents/templates/documents/verify.html:35
+msgid "Original document file"
+msgstr "Файл оригинала"
+
+#: documents/templates/documents/verify.html:37
+msgid "Compare"
+msgstr "Сравнить"
+
+#: documents/templates/documents/verify.html:40
+msgid "This file is exactly the source document that was translated."
+msgstr "Это именно тот исходный документ, который был переведён."
+
+#: documents/templates/documents/verify.html:40
+msgid "This file is not the document that was certified."
+msgstr "Это не тот документ, который был заверен."
+
+#: documents/templates/documents/verify.html:43
+msgid "Technical details for independent checking"
+msgstr "Технические данные для независимой проверки"
+
+#: documents/templates/documents/verify.html:46
+msgid "Signed at"
+msgstr "Время подписи"
+
+#: documents/templates/documents/verify.html:48
+msgid "Content SHA-256"
+msgstr "SHA-256 содержимого"
+
+#: documents/templates/documents/verify.html:49
+msgid "Ed25519 signature"
+msgstr "Подпись Ed25519"
+
+#: documents/templates/documents/verify.html:50
+msgid "Machine-readable"
+msgstr "Машиночитаемо"
+
+#: documents/templates/documents/verify.html:56
+msgid "Signature"
+msgstr "Подпись"
+
+#: documents/templates/documents/verify.html:56
+msgid "The notary's Ed25519 signature is checked against their public key."
+msgstr "Подпись нотариуса Ed25519 проверяется по его открытому ключу."
+
+#: documents/templates/documents/verify.html:57
+msgid "Content"
+msgstr "Содержимое"
+
+#: documents/templates/documents/verify.html:57
+msgid "The translated text must match exactly what was signed."
+msgstr "Текст перевода должен точно совпадать с подписанным."
+
+#: documents/templates/documents/verify.html:58
+msgid "Every step is chained by fingerprints, so tampering shows."
+msgstr "Каждый шаг связан отпечатками, поэтому подделка видна."
+
+#: documents/templatetags/doclingo.py:8
+msgid "Read next to its label"
+msgstr "Прочитано рядом с подписью поля"
+
+#: documents/templatetags/doclingo.py:9
+msgid "Confirmed by the machine-readable zone"
+msgstr "Подтверждено машиночитаемой зоной"
+
+#: documents/templatetags/doclingo.py:10
+msgid "Corrected using the machine-readable zone"
+msgstr "Исправлено по машиночитаемой зоне"
+
+#: documents/templatetags/doclingo.py:11
+msgid "Taken from the machine-readable zone"
+msgstr "Взято из машиночитаемой зоны"
+
+#: documents/templatetags/doclingo.py:12
+msgid "Label read approximately"
+msgstr "Подпись поля прочитана приблизительно"
+
+#: documents/templatetags/doclingo.py:12
+msgid "Not found on the page"
+msgstr "Не найдено на странице"
+
+#: documents/templatetags/doclingo.py:13
+msgid "Entered by hand"
+msgstr "Введено вручную"
+
+#: documents/templatetags/doclingo.py:16
+msgid "Transliterated"
+msgstr "Транслитерация"
+
+#: documents/templatetags/doclingo.py:16
+msgid "Date rewritten"
+msgstr "Дата переписана"
+
+#: documents/templatetags/doclingo.py:17
+msgid "Copied as is"
+msgstr "Скопировано как есть"
+
+#: documents/templatetags/doclingo.py:17
+msgid "Standard term"
+msgstr "Стандартный термин"
+
+#: documents/templatetags/doclingo.py:18
+msgid "Legal glossary"
+msgstr "Юридический глоссарий"
+
+#: documents/templatetags/doclingo.py:18
+msgid "Partly from glossary"
+msgstr "Частично из глоссария"
+
+#: documents/templatetags/doclingo.py:19
+msgid "Glossary and transliteration"
+msgstr "Глоссарий и транслитерация"
+
+#: documents/templatetags/doclingo.py:20
+msgid "Translation memory"
+msgstr "Память переводов"
+
+#: documents/templatetags/doclingo.py:20
+msgid "Similar past translation"
+msgstr "Похожий прежний перевод"
+
+#: documents/templatetags/doclingo.py:21
+msgid "Needs translating"
+msgstr "Требует перевода"
+
+#: documents/templatetags/doclingo.py:21
+msgid "Unit converted"
+msgstr "Единицы пересчитаны"
+
+#: documents/templatetags/doclingo.py:22
+msgid "Empty"
+msgstr "Пусто"
+
+#: documents/templatetags/doclingo.py:25
+msgid "uploaded the document"
+msgstr "загрузил(а) документ"
+
+#: documents/templatetags/doclingo.py:25
+msgid "read and translated the document"
+msgstr "распознал и перевёл документ"
+
+#: documents/templatetags/doclingo.py:26
+msgid "started translation review"
+msgstr "начал(а) проверку перевода"
+
+#: documents/templatetags/doclingo.py:27
+msgid "released translation review"
+msgstr "отказался(лась) от проверки перевода"
+
+#: documents/templatetags/doclingo.py:28
+msgid "sent it to a notary"
+msgstr "передал(а) нотариусу"
+
+#: documents/templatetags/doclingo.py:28
+msgid "started certification"
+msgstr "начал(а) заверение"
+
+#: documents/templatetags/doclingo.py:29
+msgid "released certification"
+msgstr "отказался(лась) от заверения"
+
+#: documents/templatetags/doclingo.py:30
+msgid "returned it to the translator"
+msgstr "вернул(а) переводчику"
+
+#: documents/templatetags/doclingo.py:31
+msgid "certified and signed"
+msgstr "заверил(а) и подписал(а)"
+
+#: documents/templatetags/doclingo.py:31
+msgid "rejected the document"
+msgstr "отклонил(а) документ"
+
+#: documents/templatetags/doclingo.py:32
+msgid "re-ran the pipeline"
+msgstr "запустил(а) обработку заново"
+
+#: documents/templatetags/doclingo.py:32
+msgid "revoked the certificate"
+msgstr "отозвал(а) сертификат"
+
+#: documents/templatetags/doclingo.py:33
+msgid "edited the translation"
+msgstr "отредактировал(а) перевод"
+
+#: documents/templatetags/doclingo.py:33
+msgid "downloaded a copy"
+msgstr "скачал(а) копию"
+
+#: documents/templatetags/doclingo.py:34
+msgid "hit a processing error"
+msgstr "ошибка обработки"
+
+#: documents/templatetags/doclingo.py:35
+msgid "deleted the source files (retention)"
+msgstr "удалил исходные файлы (срок хранения)"
+
+#: documents/templatetags/doclingo.py:39
+msgid "You uploaded the document"
+msgstr "Вы загрузили документ"
+
+#: documents/templatetags/doclingo.py:40
+msgid "Text read and machine-translated"
+msgstr "Текст распознан и переведён машиной"
+
+#: documents/templatetags/doclingo.py:41
+msgid "A sworn translator started checking it"
+msgstr "Присяжный переводчик начал проверку"
+
+#: documents/templatetags/doclingo.py:42
+msgid "Translator finished; sent to a notary"
+msgstr "Переводчик закончил; передано нотариусу"
+
+#: documents/templatetags/doclingo.py:43
+msgid "A notary started the certification"
+msgstr "Нотариус начал заверение"
+
+#: documents/templatetags/doclingo.py:44
+msgid "The notary asked the translator for corrections"
+msgstr "Нотариус попросил переводчика внести исправления"
+
+#: documents/templatetags/doclingo.py:45
+msgid "Certified and signed by the notary"
+msgstr "Заверено и подписано нотариусом"
+
+#: documents/templatetags/doclingo.py:46
+msgid "The document couldn't be certified"
+msgstr "Документ не удалось заверить"
+
+#: documents/templatetags/doclingo.py:47
+msgid "The certificate was revoked"
+msgstr "Сертификат отозван"
+
+#: documents/templatetags/doclingo.py:48
+msgid "The file couldn't be read"
+msgstr "Файл не удалось прочитать"
+
+#: documents/templatetags/doclingo.py:49
+msgid "Your original was deleted after the retention period"
+msgstr "Ваш оригинал удалён по истечении срока хранения"
+
+#: documents/templatetags/doclingo.py:51
+msgid "Open file"
+msgstr "Открытие файла"
+
+#: documents/templatetags/doclingo.py:51
+msgid "Straighten and read"
+msgstr "Выравнивание и распознавание"
+
+#: documents/templatetags/doclingo.py:52
+msgid "Classify"
+msgstr "Классификация"
+
+#: documents/templatetags/doclingo.py:52
+msgid "Extract fields"
+msgstr "Извлечение полей"
+
+#: documents/templatetags/doclingo.py:53
+msgid "Translate"
+msgstr "Перевод"
+
+#: documents/views.py:112
+msgid "In progress"
+msgstr "В работе"
+
+#: documents/views.py:112
+msgid "Needs attention"
+msgstr "Требуют внимания"
+
+#: documents/views.py:124
+msgid "Document received. We're reading it now."
+msgstr "Документ получен. Сейчас мы его распознаём."
+
+#: documents/views.py:153 documents/views.py:155
+msgid "We're reading your document"
+msgstr "Распознаём ваш документ"
+
+#: documents/views.py:153 documents/views.py:155
+msgid ""
+"This usually takes under a minute. You can leave this page; the status "
+"updates by itself."
+msgstr ""
+"Обычно это занимает меньше минуты. Можно уйти со страницы — статус обновится"
+" сам."
+
+#: documents/views.py:157
+msgid "Waiting for a sworn translator"
+msgstr "Ждёт присяжного переводчика"
+
+#: documents/views.py:157
+msgid ""
+"The machine translation is done. A sworn translator will check every line."
+msgstr "Машинный перевод готов. Присяжный переводчик проверит каждую строку."
+
+#: documents/views.py:159
+msgid "A sworn translator is checking it"
+msgstr "Присяжный переводчик проверяет перевод"
+
+#: documents/views.py:159
+msgid ""
+"They compare every line with your original and correct names, dates and "
+"terms."
+msgstr ""
+"Он сверяет каждую строку с вашим оригиналом и исправляет имена, даты и "
+"термины."
+
+#: documents/views.py:161
+msgid ""
+"The translator has finished. A notary will compare the translation with the "
+"original and certify it."
+msgstr ""
+"Переводчик закончил. Нотариус сверит перевод с оригиналом и заверит его."
+
+#: documents/views.py:163
+msgid "A notary is certifying it"
+msgstr "Нотариус заверяет перевод"
+
+#: documents/views.py:163
+msgid "Once signed, you can download the certified translation here."
+msgstr "После подписи заверенный перевод можно будет скачать здесь."
+
+#: documents/views.py:165
+msgid "Your certified translation is ready"
+msgstr "Ваш заверенный перевод готов"
+
+#: documents/views.py:165
+msgid ""
+"Print it or send the PDF. Anyone can confirm it's genuine by scanning the QR"
+" code on it."
+msgstr ""
+"Распечатайте или отправьте PDF. Любой может убедиться в подлинности по QR-"
+"коду."
+
+#: documents/views.py:167
+msgid "This document can't be certified"
+msgstr "Этот документ нельзя заверить"
+
+#: documents/views.py:169
+msgid "We couldn't read this file"
+msgstr "Не удалось прочитать файл"
+
+#: documents/views.py:169
+msgid ""
+"Upload a sharper scan or a photo taken in good light, with the whole page in"
+" the frame."
+msgstr ""
+"Загрузите более чёткий скан или фото при хорошем освещении, чтобы вся "
+"страница была в кадре."
+
+#: documents/views.py:387
+msgid "It's yours. Check the highlighted items, then send it to a notary."
+msgstr "Документ ваш. Проверьте выделенные пункты и передайте нотариусу."
+
+#: documents/views.py:388
+msgid "Released. Another translator can pick it up."
+msgstr "Освобождено. Документ может взять другой переводчик."
+
+#: documents/views.py:389
+msgid "Sent to a notary. Thank you!"
+msgstr "Передано нотариусу. Спасибо!"
+
+#: documents/views.py:390
+msgid ""
+"It's yours. Compare the final document with the original, then certify it."
+msgstr "Документ ваш. Сверьте итоговый документ с оригиналом и заверьте его."
+
+#: documents/views.py:391
+msgid "Released. Another notary can pick it up."
+msgstr "Освобождено. Документ может взять другой нотариус."
+
+#: documents/views.py:392
+msgid "Returned to the translator with your note."
+msgstr "Возвращено переводчику с вашей заметкой."
+
+#: documents/views.py:393
+msgid "Certified and signed. The client can download it now."
+msgstr "Заверено и подписано. Клиент уже может скачать перевод."
+
+#: documents/views.py:394
+msgid "Rejected. The client can see your reason."
+msgstr "Отклонено. Клиент увидит вашу причину."
+
+#: documents/views.py:395
+msgid "Reading the document again."
+msgstr "Документ распознаётся заново."
+
+#: documents/views.py:396
+msgid "Certificate revoked. The verification page now shows it as revoked."
+msgstr ""
+"Сертификат отозван. Страница проверки теперь показывает его как отозванный."
+
+#: documents/views.py:477
+msgid "Notary signature is genuine"
+msgstr "Подпись нотариуса подлинная"
+
+#: documents/views.py:478
+msgid "Certified text unchanged"
+msgstr "Заверенный текст не изменён"
+
+#: documents/views.py:479
+msgid "Original file unchanged"
+msgstr "Исходный файл не изменён"
+
+#: documents/views.py:480
+msgid "History intact"
+msgstr "История не нарушена"
+
+#: documents/views.py:480
+msgid "Not revoked"
+msgstr "Не отозван"
+
+#: documents/templates/40x.html:1
+msgid "No access"
+msgstr "Нет доступа"
+
+#: documents/templates/40x.html:1
+msgid "You don't have access to this page"
+msgstr "У вас нет доступа к этой странице"
+
+#: documents/templates/40x.html:1
+msgid ""
+"It belongs to another account or to another role. If you think you should "
+"see it, sign in with the right account."
+msgstr ""
+"Она относится к другой учётной записи или другой роли. Если вы должны её "
+"видеть, войдите под нужной учётной записью."
+
+#: documents/templates/40x.html:1
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: documents/templates/40x.html:1
+msgid "This page doesn't exist"
+msgstr "Такой страницы нет"
+
+#: documents/templates/40x.html:1
+msgid "The link may be mistyped, or the document was removed."
+msgstr "Возможно, в ссылке опечатка или документ был удалён."

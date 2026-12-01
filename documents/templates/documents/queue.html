@@ -1,0 +1,63 @@
+{% extends "documents/base.html" %}{% load i18n %}
+{% block title %}{% translate "Review queue" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="display">{% translate "Review queue" %}</h1>
+    <p class="muted">{% translate "Most urgent first. Documents you are working on are marked with a dark edge." %}</p>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><b>{{ stats.open }}</b><span>{% translate "open documents" %}</span></div>
+  <div class="kpi{% if stats.overdue %} alert{% endif %}"><b>{{ stats.overdue }}</b><span>{% translate "past their deadline" %}</span></div>
+  <div class="kpi"><b>{{ stats.certified_7d }}</b><span>{% translate "certified this week" %}</span></div>
+  <div class="kpi"><b>{% if stats.avg_ocr %}{{ stats.avg_ocr|floatformat:0 }}%{% else %}—{% endif %}</b><span>{% translate "average recognition confidence" %}</span></div>
+  <div class="kpi"><b>{{ stats.tm_entries }}</b><span>{% translate "learned translations" %}</span></div>
+</div>
+
+{% if my_translation or my_notary %}
+<section class="sheet mine-strip" aria-labelledby="mine-t">
+  <h2 id="mine-t">{% translate "Continue where you left off" %}</h2>
+  <div class="card-row">{% for j in my_translation %}{% include "documents/_card.html" %}{% endfor %}{% for j in my_notary %}{% include "documents/_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+<div class="lanes" style="--lanes:5">
+  <section class="lane{% if is_translator %} focus{% endif %}" aria-labelledby="l2">
+    <h2 class="lane-head" id="l2"><span>{% translate "Waiting for a translator" %}</span><span class="n">{{ awaiting_translation|length }}</span></h2>
+    {% for j in awaiting_translation %}{% include "documents/_card.html" %}{% empty %}<div class="empty">{% translate "All caught up." %}</div>{% endfor %}
+  </section>
+  <section class="lane" aria-labelledby="l3">
+    <h2 class="lane-head" id="l3"><span>{% translate "Translator checking" %}</span><span class="n">{{ in_translation|length }}</span></h2>
+    {% for j in in_translation %}{% include "documents/_card.html" %}{% empty %}<div class="empty">{% if is_translator %}{% translate "Open a document on the left and claim it to start." %}{% else %}{% translate "No one is checking right now." %}{% endif %}</div>{% endfor %}
+  </section>
+  <section class="lane{% if is_notary %} focus{% endif %}" aria-labelledby="l4">
+    <h2 class="lane-head" id="l4"><span>{% translate "Waiting for a notary" %}</span><span class="n">{{ awaiting_notary|length }}</span></h2>
+    {% for j in awaiting_notary %}{% include "documents/_card.html" %}{% empty %}<div class="empty">{% translate "Nothing to certify." %}</div>{% endfor %}
+  </section>
+  <section class="lane" aria-labelledby="l5">
+    <h2 class="lane-head" id="l5"><span>{% translate "Notary certifying" %}</span><span class="n">{{ in_notary|length }}</span></h2>
+    {% for j in in_notary %}{% include "documents/_card.html" %}{% empty %}<div class="empty">{% if is_notary %}{% translate "Claim a document to certify it." %}{% else %}{% translate "No certifications in progress." %}{% endif %}</div>{% endfor %}
+  </section>
+  <section class="lane" aria-labelledby="l1">
+    <h2 class="lane-head" id="l1"><span>{% translate "Being read, or failed" %}</span><span class="n">{{ processing|length }}</span></h2>
+    {% for j in processing %}{% include "documents/_card.html" %}{% empty %}<div class="empty">{% translate "Nothing being read." %}</div>{% endfor %}
+  </section>
+</div>
+
+<section class="sheet">
+  <div class="sheet-head"><h2 id="cert-t">{% translate "Recently certified" %}</h2><a class="small" href="{% url 'index' %}?view=all&amp;status=ready">{% translate "See all" %}</a></div>
+  {% if certified %}
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cert-t"><table>
+    <thead><tr><th scope="col">{% translate "Certificate" %}</th><th scope="col">{% translate "Document" %}</th><th scope="col">{% translate "Notary" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Signed" %}</th></tr></thead>
+    <tbody>{% for j in certified %}<tr>
+      <td><a class="code" href="{% url 'job_detail' j.pk %}">{{ j.certificate_number }}</a></td>
+      <td>{{ j.document_title|default:j.original_filename }}<div class="small muted">{{ j.original_filename }}</div></td><td>{{ j.notary.get_username }}</td>
+      <td><span class="status s-{{ j.status }}">{{ j.get_status_display }}</span></td>
+      <td class="small">{{ j.certified_at|date:"j M, H:i" }}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">{% translate "Certified translations will appear here." %}</div>{% endif %}
+</section>
+{% endblock %}

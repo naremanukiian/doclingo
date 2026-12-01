@@ -1,0 +1,79 @@
+{% extends "documents/base.html" %}{% load i18n doclingo %}
+{% block title %}{% if is_reviewer %}{% translate "All documents" %}{% else %}{% translate "My translations" %}{% endif %}{% endblock %}
+{% block content %}
+{% if not has_any and not is_reviewer %}
+<section class="hero sheet">
+  <span class="hero-art" data-guilloche data-size="700" data-layers="12" data-w=".5" aria-hidden="true"></span>
+  <div class="hero-copy">
+    <p class="eyebrow">{% translate "Certified translation" %}</p>
+    <h1 class="display">{% translate "Translate an official document in three steps" %}</h1>
+    <p class="lead muted">{% translate "Upload a scan or a phone photo. A sworn translator checks every line, a notary signs it, and you download a certified PDF that anyone can verify by scanning its QR code." %}</p>
+    <a class="btn primary lg" href="{% url 'new_translation' %}">{% translate "Start a translation" %}</a>
+  </div>
+  <ol class="how">
+    <li><b>{% translate "Upload" %}</b><span>{% translate "Passport, ID card, birth or marriage certificate, property deed — PDF or photo." %}</span></li>
+    <li><b>{% translate "We check it" %}</b><span>{% translate "The text is read and translated, then a sworn translator corrects names, dates and terms." %}</span></li>
+    <li><b>{% translate "Notary signs" %}</b><span>{% translate "You get a certified PDF and Word file, with a QR code for verification." %}</span></li>
+  </ol>
+</section>
+{% else %}
+<div class="page-head">
+  <div>
+    <h1 class="display">{% if is_reviewer %}{% translate "All documents" %}{% else %}{% translate "My translations" %}{% endif %}</h1>
+    <p class="muted">{% if is_reviewer %}{% translate "Every document on this service, newest first." %}{% else %}{% translate "Follow each document from upload to certified translation." %}{% endif %}</p>
+  </div>
+  <a class="btn primary" href="{% url 'new_translation' %}">{% translate "New translation" %}</a>
+</div>
+
+<form class="filters" method="get" role="search">
+  {% if is_reviewer %}<input type="hidden" name="view" value="all">{% endif %}
+  <div class="seg-links" role="group" aria-label="{% translate 'Show' %}">
+    {% for code, label in status_tabs %}
+      <a href="?{% if is_reviewer %}view=all&amp;{% endif %}status={{ code }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}" {% if status_filter == code %}aria-current="true"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </div>
+  <div class="search">
+    <label class="sr-only" for="q">{% translate "Search by file name, reference or certificate number" %}</label>
+    <input id="q" type="search" name="q" value="{{ q }}" placeholder="{% translate 'File name, reference or certificate' %}">
+    {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+  </div>
+</form>
+
+{% if jobs %}
+<ul class="doc-list" id="documents">
+  {% for j in jobs %}
+  <li class="doc-card{% if j.status == 'approved' %} ready{% elif j.status == 'failed' or j.status == 'rejected' or j.status == 'revoked' %} problem{% endif %}">
+    <a class="doc-main" href="{% url 'job_detail' j.pk %}">
+      <span class="doc-thumb" aria-hidden="true">{% if j.status == "approved" %}<svg viewBox="0 0 24 24"><path d="M12 3l8 3.3v5.3c0 4.8-3.4 8.5-8 9.9-4.6-1.4-8-5.1-8-9.9V6.3z" fill="currentColor" opacity=".16"/><path d="M8.5 12.2l2.5 2.5 4.6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{% else %}<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{% endif %}</span>
+      <span class="doc-text">
+        <b>{{ j.document_title|default:_("Document") }}</b>
+        <span class="small muted">{{ j.original_filename }}{% if j.client_reference %} · {{ j.client_reference }}{% endif %}</span>
+      </span>
+      <span class="doc-langs small"><span class="code">{{ j.source_lang|upper }}</span> → <span class="code">{{ j.target_lang|upper }}</span></span>
+      <span class="doc-state">
+        <span class="status s-{{ j.status }}">{{ j.get_status_display }}</span>
+        <span class="steps" aria-hidden="true">{% with s=j.stage_index %}{% for i in "12345" %}<i class="{% if s >= forloop.counter %}on{% endif %}"></i>{% endfor %}{% endwith %}</span>
+      </span>
+      <span class="doc-when small">
+        {% if j.certificate_number %}<span class="muted">{% translate "Certified" %}</span> {{ j.certified_at|date:"j M Y" }}
+        {% elif j.status == "failed" or j.status == "rejected" %}<span class="late">{% translate "Needs your attention" %}</span>
+        {% elif j.due_at %}<span class="{% if j.is_overdue %}late{% else %}muted{% endif %}">{% translate "Ready by" %}</span> {{ j.due_at|date:"j M, H:i" }}{% endif %}
+        {% if j.priority == "express" %}<span class="chip express">{% translate "Express" %}</span>{% endif %}
+      </span>
+    </a>
+    {% if j.status == "approved" %}
+    <a class="btn sm primary doc-dl" href="{% url 'job_download' j.pk 'pdf' %}" download>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.5 6.5L7 10l3.5-3.5M2 12.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      {% translate "Download PDF" %}<span class="sr-only"> — {{ j.original_filename }}</span></a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty big">
+  <p><b>{% translate "No documents match." %}</b></p>
+  <p>{% if q or status_filter %}<a href="?{% if is_reviewer %}view=all{% endif %}">{% translate "Show all documents" %}</a>{% else %}{% translate "Nothing has been uploaded yet." %}{% endif %}</p>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

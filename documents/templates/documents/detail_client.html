@@ -1,0 +1,123 @@
+{% extends "documents/base.html" %}{% load i18n doclingo %}
+{% block title %}{{ job.document_title|default:job.original_filename }}{% endblock %}
+{% block body_attrs %}data-stream="{% url 'job_stream' job.pk %}?after={{ events|length }}" data-status="{{ job.status }}" data-user="{{ user.get_username }}"{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <a class="back" href="{% url 'index' %}">← {% translate "My translations" %}</a>
+    <h1 class="display doc-title">{% if job.is_processing %}{% translate "Reading your document" %}{% else %}{{ job.document_title|default:_("Document") }}{% endif %}</h1>
+    <p class="facts">
+      <span>{{ job.original_filename }}</span>
+      <span>{{ job.get_source_lang_display }} → <b>{{ job.get_target_lang_display }}</b></span>
+      {% if job.priority == "express" %}<span class="chip express">{% translate "Express" %}</span>{% endif %}
+      {% if job.client_reference %}<span>{% translate "Reference" %} <b>{{ job.client_reference }}</b></span>{% endif %}
+    </p>
+  </div>
+</div>
+
+{# ---------- where it is now ---------- #}
+<section class="sheet status-card tone-{{ job.status|status_tone }}{% if job.is_processing %} scanning-card{% endif %}" aria-labelledby="st-title">
+  <div class="status-main">
+    <span class="status-icon" aria-hidden="true">{% include "documents/_status_icon.html" with tone=job.status|status_tone %}</span>
+    <div>
+      <h2 id="st-title">{{ status_title }}</h2>
+      {% if status_explain %}<p class="muted">{{ status_explain }}</p>{% endif %}
+      {% if status_reason %}<p class="reason"><b>{% translate "Reason given:" %}</b> {{ status_reason }}</p>{% endif %}
+      {% if job.status == "failed" and job.error %}<p class="small muted">{{ job.error|truncatechars:160 }}</p>{% endif %}
+    </div>
+    {% if job.due_at and not job.certificate_number and job.status != "failed" and job.status != "rejected" %}
+    <div class="eta"><span class="small muted">{% translate "Expected by" %}</span><b class="{% if job.is_overdue %}late{% endif %}">{{ job.due_at|date:"D j M, H:i" }}</b></div>
+    {% endif %}
+  </div>
+
+  {% if job.is_processing %}
+  <div class="progress" role="progressbar" aria-label="{% translate 'Reading progress' %}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ job.progress }}">
+    <div class="meter"><i id="meter" style="width:{{ job.progress }}%"></i></div>
+    <span id="stage" class="small muted">{{ job.stage|default:_("Waiting for a worker") }}</span>
+  </div>
+  {% endif %}
+
+  {% with s=job.stage_index %}
+  <ol class="rail" aria-label="{% translate 'Progress' %}">
+    <li class="done">{% translate "Uploaded" %}<small>{{ job.created_at|date:"j M, H:i" }}</small></li>
+    <li class="{% if s > 1 %}done{% elif job.status == 'failed' %}bad{% elif s == 1 %}now{% endif %}" {% if s == 1 %}aria-current="step"{% endif %}>{% translate "Read and translated" %}<small>{% translate "automatic" %}</small></li>
+    <li class="{% if s > 2 %}done{% elif s == 2 %}now{% endif %}" {% if s == 2 %}aria-current="step"{% endif %}>{% translate "Translator check" %}<small>{% translate "sworn translator" %}</small></li>
+    <li class="{% if s > 3 %}done{% elif job.status == 'rejected' %}bad{% elif s == 3 %}now{% endif %}" {% if s == 3 %}aria-current="step"{% endif %}>{% translate "Notary signature" %}<small>{% translate "certification" %}</small></li>
+    <li class="{% if job.status == 'approved' %}done{% elif job.status == 'revoked' %}bad{% endif %}">{% translate "Ready" %}<small>{% if job.certified_at %}{{ job.certified_at|date:"j M, H:i" }}{% else %}{% translate "PDF and Word" %}{% endif %}</small></li>
+  </ol>
+  {% endwith %}
+
+  {% if job.status == "failed" or job.status == "rejected" %}
+  <div class="status-actions">
+    <a class="btn primary" href="{% url 'new_translation' %}?from={{ job.source_lang }}&amp;to={{ job.target_lang }}">{% translate "Upload a new file" %}</a>
+  </div>
+  {% endif %}
+</section>
+
+{# ---------- the result ---------- #}
+{% if job.certificate_number %}
+<section class="sheet cert{% if job.status == 'revoked' %} revoked{% endif %}{% if just_certified %} stamp-in{% endif %}" aria-labelledby="cert-title">
+  {% include "documents/_seal.html" with number=job.certificate_number src=job.source_lang tgt=job.target_lang status=job.status %}
+  <div>
+    <h2 class="display" id="cert-title">{% if job.status == "revoked" %}{% translate "Certificate revoked" %}{% else %}{% translate "Download your certified translation" %}{% endif %}</h2>
+    {% if job.status == "revoked" %}
+      <p class="late">{{ job.revoked_at|date:"j M Y, H:i" }} — {{ job.revocation_reason }}</p>
+      <p class="muted">{% translate "Don't use the downloaded files any more. Upload the document again for a new certified translation." %}</p>
+    {% else %}
+      <p class="muted">{% blocktranslate with name=job.notary.get_full_name|default:job.notary.get_username date=job.certified_at|date:"j M Y" %}Signed by notary {{ name }} on {{ date }}.{% endblocktranslate %}
+        {% translate "Print the PDF or send it as it is — the QR code on it lets anyone confirm it's genuine." %}</p>
+      <div class="dl-row">
+        <a class="btn primary lg" href="{% url 'job_download' job.pk 'pdf' %}" download>
+          <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v8M3.5 6.5L7 10l3.5-3.5M2 12.5h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {% translate "Download PDF" %}</a>
+        <a class="btn lg" href="{% url 'job_download' job.pk 'docx' %}" download>{% translate "Word file" %}</a>
+      </div>
+    {% endif %}
+    <dl class="kv compact">
+      <dt>{% translate "Certificate number" %}</dt><dd class="code">{{ job.certificate_number }}</dd>
+    </dl>
+    <div class="actions">
+      <a class="btn sm" href="{% url 'verify_number' job.certificate_number %}">{% translate "Open the verification page" %}</a>
+      <button class="btn sm" type="button" data-copy="{{ verify_url }}">{% translate "Copy verification link" %}</button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if has_output %}
+<section class="sheet" aria-labelledby="pv-title">
+  <div class="sheet-head">
+    <h2 id="pv-title">{% if job.certificate_number %}{% translate "Preview" %}{% else %}{% translate "Preview of the translation" %}{% endif %}</h2>
+    {% if not job.certificate_number %}<span class="small muted">{% translate "Marked as a draft until the notary signs it. You'll be able to download it then." %}</span>{% endif %}
+  </div>
+  <div class="tabs" data-tabs>
+    <div class="tablist" role="tablist" aria-label="{% translate 'Preview' %}">
+      <button role="tab" id="tab-tr" aria-controls="panel-tr" aria-selected="true">{% translate "Translation" %}</button>
+      <button role="tab" id="tab-or" aria-controls="panel-or" aria-selected="false" tabindex="-1">{% translate "Your original" %}</button>
+    </div>
+    <div role="tabpanel" id="panel-tr" aria-labelledby="tab-tr" class="panel">
+      <div class="pdf-frame">
+        <iframe src="{% url 'job_download' job.pk 'pdf' %}?inline=1#view=FitH" title="{% translate 'Translation preview' %}" loading="lazy"></iframe>
+      </div>
+      <p class="small muted pdf-fallback">{% translate "Preview not showing?" %} <a href="{% url 'job_download' job.pk 'pdf' %}?inline=1" target="_blank" rel="noopener">{% translate "Open it in a new tab" %}</a></p>
+    </div>
+    <div role="tabpanel" id="panel-or" aria-labelledby="tab-or" class="panel" hidden>
+      <div class="orig-pages">{% for p in pages %}
+        <figure><img src="{% url 'page_image' job.pk p.page.number %}" alt="{% blocktranslate with n=p.page.number %}Page {{ n }} of your original{% endblocktranslate %}" loading="lazy"><figcaption class="small muted">{% blocktranslate with n=p.page.number %}Page {{ n }}{% endblocktranslate %}</figcaption></figure>
+      {% endfor %}</div>
+    </div>
+  </div>
+</section>
+{% elif job.is_processing %}
+<section class="sheet scanning"><div class="page-frame placeholder"><span class="muted">{% translate "Reading your document…" %}</span></div></section>
+{% endif %}
+
+<section class="sheet" aria-labelledby="act-title">
+  <h2 id="act-title">{% translate "Activity" %}</h2>
+  <ol class="timeline">
+    {% for e in events %}{% if e.action|client_visible %}
+    <li class="k-{{ e.action }}"><b>{{ e.action|client_action_label }}</b> <time class="small muted" datetime="{{ e.created_at|date:'c' }}">{{ e.created_at|date:"j M, H:i" }}</time></li>
+    {% endif %}{% endfor %}
+  </ol>
+</section>
+{% endblock %}

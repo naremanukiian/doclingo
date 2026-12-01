@@ -1,0 +1,1982 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-10 16:54+0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: documents/context.py:13
+msgid "Saving…"
+msgstr "Պահպանվում է…"
+
+#: documents/context.py:13
+msgid "Saved just now"
+msgstr "Պահպանվեց հենց նոր"
+
+#: documents/context.py:13
+#, python-format
+msgid "Saved %s s ago"
+msgstr "Պահպանվեց %s վ առաջ"
+
+#: documents/context.py:14
+#, python-format
+msgid "Saved %s min ago"
+msgstr "Պահպանվեց %s ր առաջ"
+
+#: documents/context.py:14
+msgid "Editing…"
+msgstr "Խմբագրվում է…"
+
+#: documents/context.py:14
+msgid "Not saved — check your connection"
+msgstr "Չպահպանվեց — ստուգեք կապը"
+
+#: documents/context.py:15
+#, python-format
+msgid "Couldn't save: %s"
+msgstr "Չհաջողվեց պահպանել՝ %s"
+
+#: documents/context.py:15
+msgid "Translating…"
+msgstr "Թարգմանվում է…"
+
+#: documents/context.py:16
+#, python-format
+msgid "New translation from %s. It saves automatically; edit it if needed."
+msgstr ""
+"Նոր թարգմանություն՝ %s-ից։ Այն պահպանվում է ինքնաշխատ, անհրաժեշտության "
+"դեպքում խմբագրեք։"
+
+#: documents/context.py:17 documents/templatetags/doclingo.py:66
+#, python-format
+msgid "Machine translation (%s)"
+msgstr "Մեքենայական թարգմանություն (%s)"
+
+#: documents/context.py:17 documents/templatetags/doclingo.py:22
+msgid "Corrected by reviewer"
+msgstr "Ուղղվել է ստուգողի կողմից"
+
+#: documents/context.py:18
+msgid "Nothing left to check."
+msgstr "Ստուգելու բան չի մնացել։"
+
+#: documents/context.py:18
+msgid "Everything is checked. You can send it on now."
+msgstr "Ամեն ինչ ստուգված է։ Կարող եք փոխանցել հաջորդ փուլին։"
+
+#: documents/context.py:19 documents/templates/documents/detail.html:229
+msgid "item left to check"
+msgstr "կետ է մնացել ստուգելու"
+
+#: documents/context.py:19 documents/templates/documents/detail.html:229
+msgid "items left to check"
+msgstr "կետ է մնացել ստուգելու"
+
+#: documents/context.py:20
+msgid "Link copied"
+msgstr "Հղումը պատճենվեց"
+
+#: documents/context.py:20
+msgid "Copy failed — select the link manually"
+msgstr "Չհաջողվեց պատճենել — ընտրեք հղումը ձեռքով"
+
+#: documents/context.py:21
+msgid "Uploading…"
+msgstr "Վերբեռնվում է…"
+
+#: documents/context.py:21
+msgid "Reading the document…"
+msgstr "Փաստաթուղթը կարդացվում է…"
+
+#: documents/context.py:21 documents/templates/documents/new.html:70
+msgid "Upload and translate"
+msgstr "Վերբեռնել և թարգմանել"
+
+#: documents/context.py:22
+msgid "Upload failed. Check your connection and try again."
+msgstr "Վերբեռնումը ձախողվեց։ Ստուգեք կապը և փորձեք կրկին։"
+
+#: documents/context.py:23
+msgid "This file type can't be read. Use PDF, JPG, PNG or TIFF."
+msgstr ""
+"Այս ֆայլի տեսակը հնարավոր չէ կարդալ։ Օգտագործեք PDF, JPG, PNG կամ TIFF։"
+
+#: documents/context.py:24
+msgid ""
+"This file is larger than 20 MB. Export a smaller PDF or take a photo "
+"instead."
+msgstr ""
+"Ֆայլը 20 ՄԲ-ից մեծ է։ Պահպանեք ավելի փոքր PDF կամ լուսանկարեք փաստաթուղթը։"
+
+#: documents/context.py:25
+#, python-format
+msgid "%s — ready"
+msgstr "%s — պատրաստ է"
+
+#: documents/context.py:25 documents/forms.py:37
+msgid "Choose two different languages."
+msgstr "Ընտրեք երկու տարբեր լեզու։"
+
+#: documents/context.py:26 documents/templates/documents/detail.html:68
+#: documents/templates/documents/detail_client.html:36
+msgid "Waiting for a worker"
+msgstr "Սպասում է մշակման"
+
+#: documents/context.py:26
+msgid "No matches. Try a file name or a certificate number."
+msgstr "Համընկնումներ չկան։ Փորձեք ֆայլի անունը կամ վկայագրի համարը։"
+
+#: documents/context.py:27
+msgid "Go to"
+msgstr "Անցնել"
+
+#: documents/context.py:27 documents/templates/documents/base.html:91
+msgid "Documents"
+msgstr "Փաստաթղթեր"
+
+#: documents/context.py:27
+msgid "Settings"
+msgstr "Կարգավորումներ"
+
+#: documents/context.py:27 documents/templates/documents/base.html:94
+msgid "Verify"
+msgstr "Ստուգել"
+
+#: documents/context.py:28
+#, python-format
+msgid "Verify certificate %s"
+msgstr "Ստուգել %s վկայագիրը"
+
+#: documents/context.py:28
+msgid "Switch to light theme"
+msgstr "Անցնել բաց թեմային"
+
+#: documents/context.py:29
+msgid "Switch to dark theme"
+msgstr "Անցնել մուգ թեմային"
+
+#: documents/context.py:29
+msgid "checked"
+msgstr "ստուգված է"
+
+#: documents/context.py:29
+msgid "Please write a reason."
+msgstr "Խնդրում ենք գրել պատճառը։"
+
+#: documents/context.py:39 documents/templates/documents/detail.html:16
+#: documents/templates/documents/queue.html:53
+msgid "Notary"
+msgstr "Նոտար"
+
+#: documents/context.py:39
+msgid "Sworn translator"
+msgstr "Երդվյալ թարգմանիչ"
+
+#: documents/context.py:39
+msgid "Client"
+msgstr "Հաճախորդ"
+
+#: documents/context.py:40 documents/templates/documents/base.html:38
+#: documents/templates/documents/verify.html:2
+msgid "Verify a certificate"
+msgstr "Ստուգել վկայագիրը"
+
+#: documents/context.py:40
+msgid "public check"
+msgstr "հանրային ստուգում"
+
+#: documents/context.py:42 documents/templates/documents/base.html:45
+#: documents/templates/documents/index.html:25
+#: documents/templates/documents/new.html:2
+msgid "New translation"
+msgstr "Նոր թարգմանություն"
+
+#: documents/context.py:42
+msgid "upload"
+msgstr "վերբեռնում"
+
+#: documents/context.py:43 documents/templates/documents/base.html:32
+#: documents/templates/documents/detail_client.html:7
+#: documents/templates/documents/index.html:2
+#: documents/templates/documents/index.html:22
+#: documents/templates/documents/new.html:6
+msgid "My translations"
+msgstr "Իմ թարգմանությունները"
+
+#: documents/context.py:43 documents/templates/documents/base.html:35
+#: documents/templates/documents/index.html:2
+#: documents/templates/documents/index.html:22
+msgid "All documents"
+msgstr "Բոլոր փաստաթղթերը"
+
+#: documents/context.py:43
+msgid "list"
+msgstr "ցանկ"
+
+#: documents/context.py:46 documents/templates/documents/base.html:34
+#: documents/templates/documents/detail.html:7
+#: documents/templates/documents/queue.html:2
+#: documents/templates/documents/queue.html:6
+msgid "Review queue"
+msgstr "Ստուգման հերթ"
+
+#: documents/context.py:46
+msgid "work"
+msgstr "աշխատանք"
+
+#: documents/context.py:48
+msgid "Administration"
+msgstr "Կառավարում"
+
+#: documents/context.py:51
+msgid "glossary only"
+msgstr "միայն բառարան"
+
+#: documents/forms.py:29
+#, python-format
+msgid "This file type (%s) can't be read. Use PDF, JPG, PNG or TIFF."
+msgstr ""
+"Այս ֆայլի տեսակը (%s) հնարավոր չէ կարդալ։ Օգտագործեք PDF, JPG, PNG կամ TIFF։"
+
+#: documents/forms.py:31
+msgid "This file is larger than 20 MB."
+msgstr "Ֆայլը 20 ՄԲ-ից մեծ է։"
+
+#: documents/models.py:27
+msgid "English"
+msgstr "Անգլերեն"
+
+#: documents/models.py:28
+msgid "Armenian"
+msgstr "Հայերեն"
+
+#: documents/models.py:29
+msgid "Russian"
+msgstr "Ռուսերեն"
+
+#: documents/models.py:30
+msgid "French"
+msgstr "Ֆրանսերեն"
+
+#: documents/models.py:31
+msgid "German"
+msgstr "Գերմաներեն"
+
+#: documents/models.py:36
+msgid "Queued"
+msgstr "Հերթում է"
+
+#: documents/models.py:37
+msgid "Processing"
+msgstr "Մշակվում է"
+
+#: documents/models.py:38
+msgid "Awaiting translator"
+msgstr "Սպասում է թարգմանչին"
+
+#: documents/models.py:39
+msgid "Translator reviewing"
+msgstr "Թարգմանիչը ստուգում է"
+
+#: documents/models.py:40
+msgid "Awaiting notary"
+msgstr "Սպասում է նոտարին"
+
+#: documents/models.py:41
+msgid "Notary reviewing"
+msgstr "Նոտարը ստուգում է"
+
+#: documents/models.py:42 documents/templates/documents/index.html:58
+msgid "Certified"
+msgstr "Վավերացված է"
+
+#: documents/models.py:43
+msgid "Rejected"
+msgstr "Մերժված է"
+
+#: documents/models.py:44
+msgid "Certificate revoked"
+msgstr "Վկայագիրը չեղարկված է"
+
+#: documents/models.py:45 documents/templates/documents/_card.html:8
+msgid "Failed"
+msgstr "Ձախողվեց"
+
+#: documents/models.py:49
+msgid "Standard (48 h)"
+msgstr "Սովորական (48 ժ)"
+
+#: documents/models.py:50
+msgid "Express (12 h)"
+msgstr "Շտապ (12 ժ)"
+
+#: documents/services/taxonomy.py:362
+msgid "Recognise automatically"
+msgstr "Ճանաչել ինքնաշխատ"
+
+#: documents/services/workflow.py:96
+#, python-format
+msgid "You can't do “%(action)s” while the document is “%(status)s”."
+msgstr ""
+"«%(action)s» հնարավոր չէ, քանի դեռ փաստաթղթի կարգավիճակը «%(status)s» է։"
+
+#: documents/services/workflow.py:99
+msgid "Only a notary can do that"
+msgstr "Դա կարող է անել միայն նոտարը"
+
+#: documents/services/workflow.py:100
+msgid "Only a sworn translator can do that"
+msgstr "Դա կարող է անել միայն երդվյալ թարգմանիչը"
+
+#: documents/services/workflow.py:101
+msgid "Only a translator or a notary can do that"
+msgstr "Դա կարող է անել միայն թարգմանիչը կամ նոտարը"
+
+#: documents/services/workflow.py:103
+msgid "Only the translator who claimed this document can do that"
+msgstr "Դա կարող է անել միայն այն թարգմանիչը, ով վերցրել է այս փաստաթուղթը"
+
+#: documents/services/workflow.py:105
+msgid "Only the notary who claimed this document can do that"
+msgstr "Դա կարող է անել միայն այն նոտարը, ով վերցրել է այս փաստաթուղթը"
+
+#: documents/services/workflow.py:107
+msgid "Four-eyes rule: the translator of a document cannot also certify it"
+msgstr "«Չորս աչքի» կանոն․ փաստաթղթի թարգմանիչը չի կարող նաև վավերացնել այն"
+
+#: documents/services/workflow.py:109
+msgid "Please write a reason for this decision."
+msgstr "Խնդրում ենք գրել այս որոշման պատճառը։"
+
+#: documents/services/workflow.py:116
+#, python-format
+msgid "%d highlighted item must be corrected or marked as correct"
+msgid_plural "%d highlighted items must be corrected or marked as correct"
+msgstr[0] "%d նշված կետ պետք է ուղղել կամ նշել որպես ճիշտ"
+msgstr[1] "%d նշված կետ պետք է ուղղել կամ նշել որպես ճիշտ"
+
+#: documents/services/workflow.py:120
+#, python-format
+msgid "%d required field has no translation"
+msgid_plural "%d required fields have no translation"
+msgstr[0] "%d պարտադիր դաշտ թարգմանություն չունի"
+msgstr[1] "%d պարտադիր դաշտ թարգմանություն չունի"
+
+#: documents/templates/documents/_card.html:5
+#: documents/templates/documents/detail.html:13
+#: documents/templates/documents/detail_client.html:12
+#: documents/templates/documents/index.html:61
+#: documents/templates/documents/new.html:60
+msgid "Express"
+msgstr "Շտապ"
+
+#: documents/templates/documents/_card.html:7
+#, python-format
+msgid "%(n)s to check"
+msgid_plural "%(n)s to check"
+msgstr[0] "%(n)s ստուգելու"
+msgstr[1] "%(n)s ստուգելու"
+
+#: documents/templates/documents/_card.html:11
+#, python-format
+msgid "%(t)s late"
+msgstr "ուշացում՝ %(t)s"
+
+#: documents/templates/documents/_card.html:11
+#, python-format
+msgid "%(t)s left"
+msgstr "մնաց %(t)s"
+
+#: documents/templates/documents/_seal.html:12
+msgid "REVOKED"
+msgstr "ՉԵՂԱՐԿՎԱԾ"
+
+#: documents/templates/documents/_seal.html:12
+msgid "VOID"
+msgstr "ԱՆՎԱՎԵՐ"
+
+#: documents/templates/documents/base.html:7
+msgid ""
+"Certified translations of official documents, checked by a sworn translator "
+"and signed by a notary."
+msgstr ""
+"Պաշտոնական փաստաթղթերի վավերացված թարգմանություններ՝ ստուգված երդվյալ "
+"թարգմանչի և ստորագրված նոտարի կողմից։"
+
+#: documents/templates/documents/base.html:20
+msgid "Skip to content"
+msgstr "Անցնել բովանդակությանը"
+
+#: documents/templates/documents/base.html:25
+msgid "DocLingo home"
+msgstr "DocLingo գլխավոր էջ"
+
+#: documents/templates/documents/base.html:29
+#: documents/templates/documents/base.html:86
+msgid "Main"
+msgstr "Հիմնական"
+
+#: documents/templates/documents/base.html:39
+msgid "Admin"
+msgstr "Կառավարում"
+
+#: documents/templates/documents/base.html:46
+#: documents/templates/documents/base.html:95
+#: documents/templates/documents/base.html:100
+#: documents/templates/documents/base.html:102
+msgid "Search"
+msgstr "Որոնում"
+
+#: documents/templates/documents/base.html:53
+msgid "Interface language"
+msgstr "Միջերեսի լեզուն"
+
+#: documents/templates/documents/base.html:58
+msgid "Change"
+msgstr "Փոխել"
+
+#: documents/templates/documents/base.html:60
+msgid "Switch between light and dark theme"
+msgstr "Փոխել բաց և մուգ թեմաները"
+
+#: documents/templates/documents/base.html:60
+msgid "Light / dark"
+msgstr "Բաց / մուգ"
+
+#: documents/templates/documents/base.html:65
+#, python-format
+msgid "Account: %(name)s"
+msgstr "Հաշիվ՝ %(name)s"
+
+#: documents/templates/documents/base.html:68
+msgid "Sign out"
+msgstr "Ելք"
+
+#: documents/templates/documents/base.html:72
+#: documents/templates/documents/login.html:2
+#: documents/templates/documents/login.html:11
+#: documents/templates/documents/login.html:20
+#: documents/templates/documents/signup.html:12
+msgid "Sign in"
+msgstr "Մուտք"
+
+#: documents/templates/documents/base.html:81
+#, python-format
+msgid "Machine translation: %(engine)s"
+msgstr "Մեքենայական թարգմանություն՝ %(engine)s"
+
+#: documents/templates/documents/base.html:82
+#: documents/templates/documents/base.html:108
+msgid "Keyboard shortcuts"
+msgstr "Ստեղնաշարի դյուրանցումներ"
+
+#: documents/templates/documents/base.html:88
+msgid "Translations"
+msgstr "Թարգմանություններ"
+
+#: documents/templates/documents/base.html:90
+msgid "Queue"
+msgstr "Հերթ"
+
+#: documents/templates/documents/base.html:93
+msgid "New"
+msgstr "Նոր"
+
+#: documents/templates/documents/base.html:102
+msgid "Search documents, or type a certificate number"
+msgstr "Որոնեք փաստաթղթեր կամ մուտքագրեք վկայագրի համարը"
+
+#: documents/templates/documents/base.html:104
+msgid "move"
+msgstr "շարժվել"
+
+#: documents/templates/documents/base.html:104
+msgid "open"
+msgstr "բացել"
+
+#: documents/templates/documents/base.html:104
+msgid "close"
+msgstr "փակել"
+
+#: documents/templates/documents/base.html:110
+#: documents/templates/documents/new.html:24
+msgid "or"
+msgstr "կամ"
+
+#: documents/templates/documents/base.html:110
+msgid "Search documents"
+msgstr "Որոնել փաստաթղթեր"
+
+#: documents/templates/documents/base.html:112
+msgid "Next / previous item to check"
+msgstr "Հաջորդ / նախորդ ստուգվող կետը"
+
+#: documents/templates/documents/base.html:113
+msgid "Mark the current item as correct and move on"
+msgstr "Նշել ընթացիկ կետը որպես ճիշտ և անցնել հաջորդին"
+
+#: documents/templates/documents/base.html:114
+msgid "Edit the current item"
+msgstr "Խմբագրել ընթացիկ կետը"
+
+#: documents/templates/documents/base.html:115
+msgid "Switch tab: check, final document, history"
+msgstr "Փոխել ներդիրը՝ ստուգում, վերջնական փաստաթուղթ, պատմություն"
+
+#: documents/templates/documents/base.html:117
+msgid "Light / dark theme"
+msgstr "Բաց / մուգ թեմա"
+
+#: documents/templates/documents/base.html:119
+msgid "Close"
+msgstr "Փակել"
+
+#: documents/templates/documents/detail.html:8
+msgid "Reading the document"
+msgstr "Փաստաթուղթը կարդացվում է"
+
+#: documents/templates/documents/detail.html:8
+#: documents/templates/documents/detail_client.html:8
+#: documents/templates/documents/index.html:49
+#: documents/templates/documents/queue.html:53
+msgid "Document"
+msgstr "Փաստաթուղթ"
+
+#: documents/templates/documents/detail.html:14
+msgid "Due"
+msgstr "Ժամկետ"
+
+#: documents/templates/documents/detail.html:15
+msgid "Translator"
+msgstr "Թարգմանիչ"
+
+#: documents/templates/documents/detail.html:17
+#: documents/templates/documents/detail_client.html:13
+msgid "Reference"
+msgstr "Հղում"
+
+#: documents/templates/documents/detail.html:32
+msgid "More"
+msgstr "Ավելին"
+
+#: documents/templates/documents/detail.html:35
+msgid "Download"
+msgstr "Ներբեռնել"
+
+#: documents/templates/documents/detail.html:36
+msgid "Translation (PDF)"
+msgstr "Թարգմանություն (PDF)"
+
+#: documents/templates/documents/detail.html:36
+msgid "draft"
+msgstr "սևագիր"
+
+#: documents/templates/documents/detail.html:37
+msgid "Translation (Word)"
+msgstr "Թարգմանություն (Word)"
+
+#: documents/templates/documents/detail.html:38
+msgid "Side by side (PDF)"
+msgstr "Կողք կողքի (PDF)"
+
+#: documents/templates/documents/detail.html:39
+msgid "Data (JSON)"
+msgstr "Տվյալներ (JSON)"
+
+#: documents/templates/documents/detail.html:41
+msgid "Workflow"
+msgstr "Ընթացք"
+
+#: documents/templates/documents/detail.html:55
+msgid "Before this can move on:"
+msgstr "Մինչև հաջորդ փուլ անցնելը՝"
+
+#: documents/templates/documents/detail.html:58
+msgid "Claim this document to start correcting the machine translation."
+msgstr "Վերցրեք այս փաստաթուղթը՝ մեքենայական թարգմանությունն ուղղելու համար։"
+
+#: documents/templates/documents/detail.html:60
+msgid "The translator has finished. A notary can claim it for certification."
+msgstr "Թարգմանիչն ավարտել է։ Նոտարը կարող է այն վերցնել վավերացման։"
+
+#: documents/templates/documents/detail.html:62
+#: documents/templates/documents/detail_client.html:25
+msgid "Reason given:"
+msgstr "Նշված պատճառը՝"
+
+#: documents/templates/documents/detail.html:66
+#: documents/templates/documents/detail_client.html:34
+msgid "Reading progress"
+msgstr "Կարդալու ընթացքը"
+
+#: documents/templates/documents/detail.html:72
+msgid "Processing failed:"
+msgstr "Մշակումը ձախողվեց՝"
+
+#: documents/templates/documents/detail.html:78
+#: documents/templates/documents/detail_client.html:62
+#: documents/templates/documents/verify.html:24 documents/views.py:168
+msgid "This certificate was revoked"
+msgstr "Այս վկայագիրը չեղարկվել է"
+
+#: documents/templates/documents/detail.html:78
+msgid "Certified and digitally signed"
+msgstr "Վավերացված և թվային ստորագրված"
+
+#: documents/templates/documents/detail.html:81
+#: documents/templates/documents/queue.html:53
+#: documents/templates/documents/verify.html:45
+msgid "Certificate"
+msgstr "Վկայագիր"
+
+#: documents/templates/documents/detail.html:82
+msgid "Signed by"
+msgstr "Ստորագրել է"
+
+#: documents/templates/documents/detail.html:83
+#: documents/templates/documents/verify.html:47
+msgid "Notary key"
+msgstr "Նոտարի բանալին"
+
+#: documents/templates/documents/detail.html:86
+#: documents/templates/documents/detail_client.html:72
+#: documents/templates/documents/index.html:67
+msgid "Download PDF"
+msgstr "Ներբեռնել PDF"
+
+#: documents/templates/documents/detail.html:87
+#: documents/templates/documents/detail_client.html:80
+msgid "Open the verification page"
+msgstr "Բացել ստուգման էջը"
+
+#: documents/templates/documents/detail.html:88
+#: documents/templates/documents/detail_client.html:81
+msgid "Copy verification link"
+msgstr "Պատճենել ստուգման հղումը"
+
+#: documents/templates/documents/detail.html:96
+msgid "Workspace"
+msgstr "Աշխատանքային տարածք"
+
+#: documents/templates/documents/detail.html:97
+msgid "Check translation"
+msgstr "Ստուգել թարգմանությունը"
+
+#: documents/templates/documents/detail.html:98
+msgid "Final document"
+msgstr "Վերջնական փաստաթուղթ"
+
+#: documents/templates/documents/detail.html:99
+#: documents/templates/documents/detail.html:200
+#: documents/templates/documents/verify.html:58
+msgid "History"
+msgstr "Պատմություն"
+
+#: documents/templates/documents/detail.html:105
+#: documents/templates/documents/detail.html:182
+msgid "Original document"
+msgstr "Բնօրինակ փաստաթուղթ"
+
+#: documents/templates/documents/detail.html:107
+#: documents/templates/documents/detail.html:183
+msgid "Original"
+msgstr "Բնօրինակ"
+
+#: documents/templates/documents/detail.html:108
+msgid "Zoom"
+msgstr "Մեծացում"
+
+#: documents/templates/documents/detail.html:109
+msgid "Zoom out"
+msgstr "Փոքրացնել"
+
+#: documents/templates/documents/detail.html:111
+msgid "Zoom in"
+msgstr "Մեծացնել"
+
+#: documents/templates/documents/detail.html:114
+#: documents/templates/documents/detail.html:184
+msgid "Original pages, scrollable"
+msgstr "Բնօրինակի էջերը, ոլորվող"
+
+#: documents/templates/documents/detail.html:118
+#: documents/templates/documents/detail.html:185
+#, python-format
+msgid "Page %(n)s of the original"
+msgstr "Բնօրինակի %(n)s-րդ էջը"
+
+#: documents/templates/documents/detail.html:125
+#, python-format
+msgid "Text recognition confidence %(c)s%%."
+msgstr "Տեքստի ճանաչման վստահություն՝ %(c)s%%։"
+
+#: documents/templates/documents/detail.html:125
+msgid "Photo flattened."
+msgstr "Լուսանկարը հարթեցվել է։"
+
+#: documents/templates/documents/detail.html:125
+#, python-format
+msgid "Straightened by %(d)s°."
+msgstr "Ուղղվել է %(d)s°-ով։"
+
+#: documents/templates/documents/detail.html:128
+msgid "Translation, in reading order"
+msgstr "Թարգմանություն՝ ընթերցման հերթականությամբ"
+
+#: documents/templates/documents/detail.html:130
+#: documents/templates/documents/index.html:30
+#: documents/templates/documents/login.html:18
+msgid "Show"
+msgstr "Ցույց տալ"
+
+#: documents/templates/documents/detail.html:131
+msgid "To check"
+msgstr "Ստուգելու"
+
+#: documents/templates/documents/detail.html:132 documents/views.py:112
+msgid "All"
+msgstr "Բոլորը"
+
+#: documents/templates/documents/detail.html:134
+msgid "Changes save automatically"
+msgstr "Փոփոխությունները պահպանվում են ինքնաշխատ"
+
+#: documents/templates/documents/detail.html:145
+msgid "required"
+msgstr "պարտադիր"
+
+#: documents/templates/documents/detail.html:146
+#: documents/templates/documents/detail.html:158
+#, python-format
+msgid "p. %(n)s"
+msgstr "էջ %(n)s"
+
+#: documents/templates/documents/detail.html:148
+#, python-format
+msgid "%(c)s%% sure"
+msgstr "%(c)s%% վստահ"
+
+#: documents/templates/documents/detail.html:149
+#, python-format
+msgid "Translation of %(l)s"
+msgstr "«%(l)s»-ի թարգմանությունը"
+
+#: documents/templates/documents/detail.html:152
+msgid "Needs a human check"
+msgstr "Պետք է ստուգի մարդը"
+
+#: documents/templates/documents/detail.html:153
+#: documents/templates/documents/detail.html:164
+#: documents/templates/documents/detail.html:233
+msgid "Correct"
+msgstr "Ճիշտ է"
+
+#: documents/templates/documents/detail.html:154
+msgid "Corrected by a reviewer. Machine suggested:"
+msgstr "Ուղղվել է ստուգողի կողմից։ Մեքենան առաջարկել էր՝"
+
+#: documents/templates/documents/detail.html:155
+msgid "How it was read"
+msgstr "Ինչպես է կարդացվել"
+
+#: documents/templates/documents/detail.html:155
+msgid "How it was translated"
+msgstr "Ինչպես է թարգմանվել"
+
+#: documents/templates/documents/detail.html:156
+#: documents/templates/documents/detail.html:166
+msgid "Translate again"
+msgstr "Թարգմանել կրկին"
+
+#: documents/templates/documents/detail.html:158
+msgid "Paragraph"
+msgstr "Պարբերություն"
+
+#: documents/templates/documents/detail.html:158
+msgid "Text"
+msgstr "Տեքստ"
+
+#: documents/templates/documents/detail.html:160
+#: documents/templates/documents/detail_client.html:95
+msgid "Translation"
+msgstr "Թարգմանություն"
+
+#: documents/templates/documents/detail.html:163
+msgid "No translation found — please translate"
+msgstr "Թարգմանություն չի գտնվել — խնդրում ենք թարգմանել"
+
+#: documents/templates/documents/detail.html:163
+msgid "Check this text"
+msgstr "Ստուգեք այս տեքստը"
+
+#: documents/templates/documents/detail.html:170
+msgid "No text was found on this document."
+msgstr "Այս փաստաթղթում տեքստ չի գտնվել։"
+
+#: documents/templates/documents/detail.html:172
+msgid "Nothing left to check. Switch to “All” to see every line."
+msgstr ""
+"Ստուգելու բան չի մնացել։ Ընտրեք «Բոլորը»՝ բոլոր տողերը տեսնելու համար։"
+
+#: documents/templates/documents/detail.html:173
+msgid "Save corrections"
+msgstr "Պահպանել ուղղումները"
+
+#: documents/templates/documents/detail.html:188
+msgid "Final translation"
+msgstr "Վերջնական թարգմանություն"
+
+#: documents/templates/documents/detail.html:189
+msgid "Translation as the client receives it"
+msgstr "Թարգմանությունը այնպես, ինչպես կստանա հաճախորդը"
+
+#: documents/templates/documents/detail.html:189
+msgid "certified"
+msgstr "վավերացված"
+
+#: documents/templates/documents/detail.html:189
+msgid "draft until certified"
+msgstr "սևագիր՝ մինչև վավերացումը"
+
+#: documents/templates/documents/detail.html:190
+msgid "Final translation (PDF)"
+msgstr "Վերջնական թարգմանություն (PDF)"
+
+#: documents/templates/documents/detail.html:191
+msgid "Reflects saved corrections. Preview not showing?"
+msgstr "Ներառում է պահպանված ուղղումները։ Նախադիտումը չի՞ երևում։"
+
+#: documents/templates/documents/detail.html:191
+#: documents/templates/documents/detail_client.html:102
+msgid "Open it in a new tab"
+msgstr "Բացեք նոր ներդիրում"
+
+#: documents/templates/documents/detail.html:201
+msgid ""
+"Each entry contains the fingerprint of the previous one, so edits or "
+"deletions would be detected"
+msgstr ""
+"Յուրաքանչյուր գրառում պարունակում է նախորդի մատնահետքը, ուստի ցանկացած "
+"փոփոխություն կամ ջնջում կհայտնաբերվի"
+
+#: documents/templates/documents/detail.html:203
+msgid "Tamper-evident log intact"
+msgstr "Պաշտպանված մատյանն ամբողջական է"
+
+#: documents/templates/documents/detail.html:204
+#, python-format
+msgid "Log was altered at entry %(n)s"
+msgstr "Մատյանը փոփոխվել է %(n)s-րդ գրառման վրա"
+
+#: documents/templates/documents/detail.html:211
+msgid "SHA-256 of this entry"
+msgstr "Այս գրառման SHA-256-ը"
+
+#: documents/templates/documents/detail.html:216
+#, python-format
+msgid "Processing time, %(ms)s ms"
+msgstr "Մշակման ժամանակ՝ %(ms)s մվ"
+
+#: documents/templates/documents/detail.html:217
+msgid "Processing time by stage"
+msgstr "Մշակման ժամանակն ըստ փուլերի"
+
+#: documents/templates/documents/detail.html:224
+msgid "There is nothing to review: the file could not be read."
+msgstr "Ստուգելու բան չկա․ ֆայլը հնարավոր չեղավ կարդալ։"
+
+#: documents/templates/documents/detail.html:228
+msgid "Review assistant"
+msgstr "Ստուգման օգնական"
+
+#: documents/templates/documents/detail.html:231
+msgid "Previous"
+msgstr "Նախորդ"
+
+#: documents/templates/documents/detail.html:232
+msgid "Next"
+msgstr "Հաջորդ"
+
+#: documents/templates/documents/detail.html:234
+msgid "Edit"
+msgstr "Խմբագրել"
+
+#: documents/templates/documents/detail.html:250
+msgid "The translator will see your note and the document returns to them."
+msgstr "Թարգմանիչը կտեսնի ձեր նշումը, և փաստաթուղթը կվերադառնա նրան։"
+
+#: documents/templates/documents/detail.html:250
+msgid ""
+"The client is told the document can't be certified and sees your reason. "
+"This ends the job."
+msgstr ""
+"Հաճախորդը կտեղեկանա, որ փաստաթուղթը հնարավոր չէ վավերացնել, և կտեսնի ձեր "
+"պատճառը։ Աշխատանքը կավարտվի։"
+
+#: documents/templates/documents/detail.html:250
+msgid ""
+"The verification page will show the certificate as revoked, with your "
+"reason. This can't be undone."
+msgstr ""
+"Ստուգման էջը վկայագիրը ցույց կտա որպես չեղարկված՝ ձեր պատճառով։ Սա հնարավոր "
+"չէ հետարկել։"
+
+#: documents/templates/documents/detail.html:251
+msgid "Reason"
+msgstr "Պատճառ"
+
+#: documents/templates/documents/detail.html:254
+#: documents/templates/documents/detail.html:271
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#: documents/templates/documents/detail.html:264
+msgid "Certify and sign this translation"
+msgstr "Վավերացնել և ստորագրել այս թարգմանությունը"
+
+#: documents/templates/documents/detail.html:265
+msgid ""
+"Your notary key signs the translation, the original file and the history. "
+"The certificate can be revoked later, but not edited."
+msgstr ""
+"Ձեր նոտարական բանալին ստորագրում է թարգմանությունը, բնօրինակ ֆայլը և "
+"պատմությունը։ Վկայագիրը հետագայում կարելի է չեղարկել, բայց ոչ խմբագրել։"
+
+#: documents/templates/documents/detail.html:267
+msgid "I compared the translation with the original document"
+msgstr "Ես համեմատել եմ թարգմանությունը բնօրինակ փաստաթղթի հետ"
+
+#: documents/templates/documents/detail.html:268
+msgid "Names, dates and document numbers match the original"
+msgstr ""
+"Անունները, ամսաթվերը և փաստաթղթերի համարները համապատասխանում են բնօրինակին"
+
+#: documents/templates/documents/detail.html:272
+msgid "Certify & sign"
+msgstr "Վավերացնել և ստորագրել"
+
+#: documents/templates/documents/detail_client.html:8
+msgid "Reading your document"
+msgstr "Ձեր փաստաթուղթը կարդացվում է"
+
+#: documents/templates/documents/detail_client.html:29
+msgid "Expected by"
+msgstr "Սպասվում է մինչև"
+
+#: documents/templates/documents/detail_client.html:41
+msgid "Progress"
+msgstr "Ընթացք"
+
+#: documents/templates/documents/detail_client.html:42
+msgid "Uploaded"
+msgstr "Վերբեռնված է"
+
+#: documents/templates/documents/detail_client.html:43
+msgid "Read and translated"
+msgstr "Կարդացված և թարգմանված"
+
+#: documents/templates/documents/detail_client.html:43
+msgid "automatic"
+msgstr "ինքնաշխատ"
+
+#: documents/templates/documents/detail_client.html:44
+msgid "Translator check"
+msgstr "Թարգմանչի ստուգում"
+
+#: documents/templates/documents/detail_client.html:44
+msgid "sworn translator"
+msgstr "երդվյալ թարգմանիչ"
+
+#: documents/templates/documents/detail_client.html:45
+msgid "Notary signature"
+msgstr "Նոտարի ստորագրություն"
+
+#: documents/templates/documents/detail_client.html:45
+msgid "certification"
+msgstr "վավերացում"
+
+#: documents/templates/documents/detail_client.html:46 documents/views.py:112
+msgid "Ready"
+msgstr "Պատրաստ է"
+
+#: documents/templates/documents/detail_client.html:46
+msgid "PDF and Word"
+msgstr "PDF և Word"
+
+#: documents/templates/documents/detail_client.html:52
+msgid "Upload a new file"
+msgstr "Վերբեռնել նոր ֆայլ"
+
+#: documents/templates/documents/detail_client.html:62
+msgid "Download your certified translation"
+msgstr "Ներբեռնեք ձեր վավերացված թարգմանությունը"
+
+#: documents/templates/documents/detail_client.html:65
+msgid ""
+"Don't use the downloaded files any more. Upload the document again for a new"
+" certified translation."
+msgstr ""
+"Այլևս մի օգտագործեք ներբեռնված ֆայլերը։ Նոր վավերացված թարգմանության համար "
+"կրկին վերբեռնեք փաստաթուղթը։"
+
+#: documents/templates/documents/detail_client.html:67
+#, python-format
+msgid "Signed by notary %(name)s on %(date)s."
+msgstr "Ստորագրել է նոտար %(name)s-ը, %(date)s։"
+
+#: documents/templates/documents/detail_client.html:68
+msgid ""
+"Print the PDF or send it as it is — the QR code on it lets anyone confirm "
+"it's genuine."
+msgstr ""
+"Տպեք PDF-ը կամ ուղարկեք այնպես, ինչպես կա․ դրա վրայի QR կոդով ցանկացած մեկը "
+"կարող է հաստատել դրա իսկությունը։"
+
+#: documents/templates/documents/detail_client.html:73
+msgid "Word file"
+msgstr "Word ֆայլ"
+
+#: documents/templates/documents/detail_client.html:77
+#: documents/templates/documents/verify.html:8
+msgid "Certificate number"
+msgstr "Վկայագրի համար"
+
+#: documents/templates/documents/detail_client.html:90
+#: documents/templates/documents/detail_client.html:94
+msgid "Preview"
+msgstr "Նախադիտում"
+
+#: documents/templates/documents/detail_client.html:90
+msgid "Preview of the translation"
+msgstr "Թարգմանության նախադիտում"
+
+#: documents/templates/documents/detail_client.html:91
+msgid ""
+"Marked as a draft until the notary signs it. You'll be able to download it "
+"then."
+msgstr ""
+"Նշված է որպես սևագիր, մինչև նոտարը ստորագրի։ Դրանից հետո կկարողանաք "
+"ներբեռնել։"
+
+#: documents/templates/documents/detail_client.html:96
+msgid "Your original"
+msgstr "Ձեր բնօրինակը"
+
+#: documents/templates/documents/detail_client.html:100
+msgid "Translation preview"
+msgstr "Թարգմանության նախադիտում"
+
+#: documents/templates/documents/detail_client.html:102
+msgid "Preview not showing?"
+msgstr "Նախադիտումը չի՞ երևում։"
+
+#: documents/templates/documents/detail_client.html:106
+#, python-format
+msgid "Page %(n)s of your original"
+msgstr "Ձեր բնօրինակի %(n)s-րդ էջը"
+
+#: documents/templates/documents/detail_client.html:106
+#, python-format
+msgid "Page %(n)s"
+msgstr "Էջ %(n)s"
+
+#: documents/templates/documents/detail_client.html:112
+msgid "Reading your document…"
+msgstr "Ձեր փաստաթուղթը կարդացվում է…"
+
+#: documents/templates/documents/detail_client.html:116
+msgid "Activity"
+msgstr "Գործողություններ"
+
+#: documents/templates/documents/index.html:8
+msgid "Certified translation"
+msgstr "Վավերացված թարգմանություն"
+
+#: documents/templates/documents/index.html:9
+msgid "Translate an official document in three steps"
+msgstr "Թարգմանեք պաշտոնական փաստաթուղթը երեք քայլով"
+
+#: documents/templates/documents/index.html:10
+msgid ""
+"Upload a scan or a phone photo. A sworn translator checks every line, a "
+"notary signs it, and you download a certified PDF that anyone can verify by "
+"scanning its QR code."
+msgstr ""
+"Վերբեռնեք սկան կամ հեռախոսով արված լուսանկար։ Երդվյալ թարգմանիչը ստուգում է "
+"յուրաքանչյուր տող, նոտարը ստորագրում է, և դուք ներբեռնում եք վավերացված PDF,"
+" որը ցանկացած մեկը կարող է ստուգել QR կոդով։"
+
+#: documents/templates/documents/index.html:11
+msgid "Start a translation"
+msgstr "Սկսել թարգմանությունը"
+
+#: documents/templates/documents/index.html:14
+msgid "Upload"
+msgstr "Վերբեռնեք"
+
+#: documents/templates/documents/index.html:14
+msgid ""
+"Passport, ID card, birth or marriage certificate, property deed — PDF or "
+"photo."
+msgstr ""
+"Անձնագիր, նույնականացման քարտ, ծննդյան կամ ամուսնության վկայական, "
+"սեփականության վկայական՝ PDF կամ լուսանկար։"
+
+#: documents/templates/documents/index.html:15
+msgid "We check it"
+msgstr "Մենք ստուգում ենք"
+
+#: documents/templates/documents/index.html:15
+msgid ""
+"The text is read and translated, then a sworn translator corrects names, "
+"dates and terms."
+msgstr ""
+"Տեքստը կարդացվում և թարգմանվում է, ապա երդվյալ թարգմանիչն ուղղում է "
+"անունները, ամսաթվերը և եզրույթները։"
+
+#: documents/templates/documents/index.html:16
+msgid "Notary signs"
+msgstr "Նոտարը ստորագրում է"
+
+#: documents/templates/documents/index.html:16
+msgid ""
+"You get a certified PDF and Word file, with a QR code for verification."
+msgstr "Դուք ստանում եք վավերացված PDF և Word ֆայլ՝ ստուգման QR կոդով։"
+
+#: documents/templates/documents/index.html:23
+msgid "Every document on this service, newest first."
+msgstr "Ծառայության բոլոր փաստաթղթերը՝ նորերը վերևում։"
+
+#: documents/templates/documents/index.html:23
+msgid "Follow each document from upload to certified translation."
+msgstr ""
+"Հետևեք յուրաքանչյուր փաստաթղթին՝ վերբեռնումից մինչև վավերացված "
+"թարգմանություն։"
+
+#: documents/templates/documents/index.html:36
+msgid "Search by file name, reference or certificate number"
+msgstr "Որոնել ըստ ֆայլի անվան, հղման կամ վկայագրի համարի"
+
+#: documents/templates/documents/index.html:37
+msgid "File name, reference or certificate"
+msgstr "Ֆայլի անուն, հղում կամ վկայագիր"
+
+#: documents/templates/documents/index.html:59
+msgid "Needs your attention"
+msgstr "Պահանջում է ձեր ուշադրությունը"
+
+#: documents/templates/documents/index.html:60
+#: documents/templates/documents/new.html:56
+#: documents/templates/documents/new.html:62
+msgid "Ready by"
+msgstr "Պատրաստ կլինի"
+
+#: documents/templates/documents/index.html:74
+msgid "No documents match."
+msgstr "Համապատասխան փաստաթղթեր չկան։"
+
+#: documents/templates/documents/index.html:75
+msgid "Show all documents"
+msgstr "Ցույց տալ բոլոր փաստաթղթերը"
+
+#: documents/templates/documents/index.html:75
+msgid "Nothing has been uploaded yet."
+msgstr "Դեռ ոչինչ չի վերբեռնվել։"
+
+#: documents/templates/documents/login.html:7
+msgid ""
+"Official documents, translated and signed by people who are accountable for "
+"them."
+msgstr ""
+"Պաշտոնական փաստաթղթեր՝ թարգմանված և ստորագրված մարդկանց կողմից, ովքեր "
+"պատասխանատու են դրանց համար։"
+
+#: documents/templates/documents/login.html:12
+msgid "New here?"
+msgstr "Նո՞ր եք այստեղ։"
+
+#: documents/templates/documents/login.html:12
+msgid "Create a client account"
+msgstr "Ստեղծել հաճախորդի հաշիվ"
+
+#: documents/templates/documents/login.html:14
+msgid "That username and password don't match. Check them and try again."
+msgstr "Օգտանունը և գաղտնաբառը չեն համընկնում։ Ստուգեք և փորձեք կրկին։"
+
+#: documents/templates/documents/login.html:15
+msgid "Username"
+msgstr "Օգտանուն"
+
+#: documents/templates/documents/login.html:16
+msgid "Password"
+msgstr "Գաղտնաբառ"
+
+#: documents/templates/documents/login.html:23
+msgid "Demo accounts — the password is the same as the name:"
+msgstr "Փորձնական հաշիվներ — գաղտնաբառը նույնն է, ինչ անունը՝"
+
+#: documents/templates/documents/login.html:26
+msgid "Check a certificate without signing in"
+msgstr "Ստուգել վկայագիրն առանց մուտք գործելու"
+
+#: documents/templates/documents/new.html:7
+msgid "New certified translation"
+msgstr "Նոր վավերացված թարգմանություն"
+
+#: documents/templates/documents/new.html:8
+msgid ""
+"Three short steps. You can follow the progress afterwards and download the "
+"result here."
+msgstr ""
+"Երեք կարճ քայլ։ Հետո կարող եք հետևել ընթացքին և ներբեռնել արդյունքն այստեղ։"
+
+#: documents/templates/documents/new.html:18
+msgid "Your document"
+msgstr "Ձեր փաստաթուղթը"
+
+#: documents/templates/documents/new.html:23
+msgid "Drop a scan or a photo here"
+msgstr "Քաշեք սկանը կամ լուսանկարն այստեղ"
+
+#: documents/templates/documents/new.html:24
+msgid "choose a file"
+msgstr "ընտրեք ֆայլ"
+
+#: documents/templates/documents/new.html:24
+msgid "PDF, JPG, PNG or TIFF, up to 20 MB"
+msgstr "PDF, JPG, PNG կամ TIFF՝ մինչև 20 ՄԲ"
+
+#: documents/templates/documents/new.html:31
+msgid ""
+"Take the photo in daylight, flat on a table, with all four corners in the "
+"frame. A slightly crooked photo is fine — it gets straightened."
+msgstr ""
+"Լուսանկարեք ցերեկային լույսի ներքո, սեղանին հարթ դրած, չորս անկյուններն էլ "
+"կադրում։ Մի փոքր թեք լուսանկարը նորմալ է՝ այն կուղղվի։"
+
+#: documents/templates/documents/new.html:36
+msgid "Languages"
+msgstr "Լեզուներ"
+
+#: documents/templates/documents/new.html:39
+msgid "Swap languages"
+msgstr "Փոխել լեզուների տեղերը"
+
+#: documents/templates/documents/new.html:46
+msgid "Leave it on automatic: the type is recognised from the page."
+msgstr "Թողեք ինքնաշխատ․ տեսակը ճանաչվում է էջից։"
+
+#: documents/templates/documents/new.html:50
+#: documents/templates/documents/new.html:51
+msgid "Turnaround"
+msgstr "Ժամկետ"
+
+#: documents/templates/documents/new.html:54
+msgid "Standard"
+msgstr "Սովորական"
+
+#: documents/templates/documents/new.html:55
+#, python-format
+msgid "within %(h)s hours"
+msgstr "%(h)s ժամվա ընթացքում"
+
+#: documents/templates/documents/new.html:61
+#, python-format
+msgid "within %(h)s hours, handled first"
+msgstr "%(h)s ժամվա ընթացքում, առաջնահերթ"
+
+#: documents/templates/documents/new.html:66
+msgid "Optional. Printed nowhere — it only helps you find the document later."
+msgstr ""
+"Ոչ պարտադիր։ Ոչ մի տեղ չի տպվում, միայն օգնում է հետո գտնել փաստաթուղթը։"
+
+#: documents/templates/documents/new.html:71
+msgid ""
+"Files are encrypted at rest and deleted after the retention period. Only you"
+" and the assigned translator and notary can see them."
+msgstr ""
+"Ֆայլերը պահվում են գաղտնագրված և ջնջվում են պահպանման ժամկետից հետո։ Դրանք "
+"տեսնում եք միայն դուք և նշանակված թարգմանիչն ու նոտարը։"
+
+#: documents/templates/documents/new.html:77
+msgid "What you will get"
+msgstr "Ինչ կստանաք"
+
+#: documents/templates/documents/new.html:79
+msgid "A certified translation as PDF, ready to print or send"
+msgstr "Վավերացված թարգմանություն PDF-ով՝ պատրաստ տպելու կամ ուղարկելու"
+
+#: documents/templates/documents/new.html:80
+msgid "The same translation as an editable Word file"
+msgstr "Նույն թարգմանությունը՝ խմբագրելի Word ֆայլով"
+
+#: documents/templates/documents/new.html:81
+msgid "Checked line by line by a sworn translator"
+msgstr "Ստուգված տող առ տող՝ երդվյալ թարգմանչի կողմից"
+
+#: documents/templates/documents/new.html:82
+msgid "Signed by a notary, with a QR code anyone can scan to verify it"
+msgstr ""
+"Ստորագրված նոտարի կողմից՝ QR կոդով, որով ցանկացած մեկը կարող է ստուգել այն"
+
+#: documents/templates/documents/new.html:86
+msgid "Documents we recognise"
+msgstr "Փաստաթղթեր, որոնք ճանաչում ենք"
+
+#: documents/templates/documents/new.html:92
+msgid "Checked against the machine-readable zone"
+msgstr "Ստուգվում է մեքենայաընթեռնելի գոտու հետ"
+
+#: documents/templates/documents/new.html:92
+#, python-format
+msgid "%(n)s field"
+msgid_plural "%(n)s fields"
+msgstr[0] "%(n)s դաշտ"
+msgstr[1] "%(n)s դաշտ"
+
+#: documents/templates/documents/new.html:97
+msgid "Any other document"
+msgstr "Ցանկացած այլ փաստաթուղթ"
+
+#: documents/templates/documents/new.html:97
+msgid "Translated paragraph by paragraph."
+msgstr "Թարգմանվում է պարբերություն առ պարբերություն։"
+
+#: documents/templates/documents/queue.html:7
+msgid ""
+"Most urgent first. Documents you are working on are marked with a dark edge."
+msgstr ""
+"Ամենաշտապները վերևում։ Այն փաստաթղթերը, որոնց վրա աշխատում եք, նշված են մուգ"
+" եզրով։"
+
+#: documents/templates/documents/queue.html:12
+msgid "open documents"
+msgstr "բաց փաստաթուղթ"
+
+#: documents/templates/documents/queue.html:13
+msgid "past their deadline"
+msgstr "ժամկետանց"
+
+#: documents/templates/documents/queue.html:14
+msgid "certified this week"
+msgstr "վավերացված այս շաբաթ"
+
+#: documents/templates/documents/queue.html:15
+msgid "average recognition confidence"
+msgstr "ճանաչման միջին վստահություն"
+
+#: documents/templates/documents/queue.html:16
+msgid "learned translations"
+msgstr "սովորած թարգմանություն"
+
+#: documents/templates/documents/queue.html:21
+msgid "Continue where you left off"
+msgstr "Շարունակեք այնտեղից, որտեղ կանգ էիք առել"
+
+#: documents/templates/documents/queue.html:28
+msgid "Waiting for a translator"
+msgstr "Սպասում է թարգմանչին"
+
+#: documents/templates/documents/queue.html:29
+msgid "All caught up."
+msgstr "Ամեն ինչ արված է։"
+
+#: documents/templates/documents/queue.html:32
+msgid "Translator checking"
+msgstr "Թարգմանիչը ստուգում է"
+
+#: documents/templates/documents/queue.html:33
+msgid "Open a document on the left and claim it to start."
+msgstr "Բացեք ձախ կողմի փաստաթուղթը և վերցրեք այն՝ սկսելու համար։"
+
+#: documents/templates/documents/queue.html:33
+msgid "No one is checking right now."
+msgstr "Այս պահին ոչ ոք չի ստուգում։"
+
+#: documents/templates/documents/queue.html:36 documents/views.py:161
+msgid "Waiting for a notary"
+msgstr "Սպասում է նոտարին"
+
+#: documents/templates/documents/queue.html:37
+msgid "Nothing to certify."
+msgstr "Վավերացնելու բան չկա։"
+
+#: documents/templates/documents/queue.html:40
+msgid "Notary certifying"
+msgstr "Նոտարը վավերացնում է"
+
+#: documents/templates/documents/queue.html:41
+msgid "Claim a document to certify it."
+msgstr "Վերցրեք փաստաթուղթը՝ այն վավերացնելու համար։"
+
+#: documents/templates/documents/queue.html:41
+msgid "No certifications in progress."
+msgstr "Ընթացքում վավերացումներ չկան։"
+
+#: documents/templates/documents/queue.html:44
+msgid "Being read, or failed"
+msgstr "Կարդացվում է կամ ձախողվել է"
+
+#: documents/templates/documents/queue.html:45
+msgid "Nothing being read."
+msgstr "Ոչինչ չի կարդացվում։"
+
+#: documents/templates/documents/queue.html:50
+msgid "Recently certified"
+msgstr "Վերջերս վավերացված"
+
+#: documents/templates/documents/queue.html:50
+msgid "See all"
+msgstr "Տեսնել բոլորը"
+
+#: documents/templates/documents/queue.html:53
+msgid "Status"
+msgstr "Կարգավիճակ"
+
+#: documents/templates/documents/queue.html:53
+msgid "Signed"
+msgstr "Ստորագրված"
+
+#: documents/templates/documents/queue.html:61
+msgid "Certified translations will appear here."
+msgstr "Վավերացված թարգմանությունները կհայտնվեն այստեղ։"
+
+#: documents/templates/documents/signup.html:2
+#: documents/templates/documents/signup.html:11
+msgid "Create an account"
+msgstr "Ստեղծել հաշիվ"
+
+#: documents/templates/documents/signup.html:7
+msgid ""
+"Upload once. Get a certified translation anyone can verify by scanning it."
+msgstr ""
+"Վերբեռնեք մեկ անգամ։ Ստացեք վավերացված թարգմանություն, որը ցանկացած մեկը "
+"կարող է ստուգել՝ սկանավորելով։"
+
+#: documents/templates/documents/signup.html:12
+msgid "Already have one?"
+msgstr "Արդեն ունե՞ք հաշիվ։"
+
+#: documents/templates/documents/signup.html:15
+msgid "Requirements"
+msgstr "Պահանջներ"
+
+#: documents/templates/documents/signup.html:16
+msgid "Create account"
+msgstr "Ստեղծել հաշիվ"
+
+#: documents/templates/documents/verify.html:5
+msgid "Check a certified translation"
+msgstr "Ստուգեք վավերացված թարգմանությունը"
+
+#: documents/templates/documents/verify.html:6
+msgid ""
+"Enter the certificate number printed next to the notary's seal, or scan the "
+"QR code. We re-check the notary's signature, the translated text, the "
+"original file and the full history."
+msgstr ""
+"Մուտքագրեք նոտարի կնիքի կողքին տպված վկայագրի համարը կամ սկանավորեք QR կոդը։"
+" Մենք վերստուգում ենք նոտարի ստորագրությունը, թարգմանված տեքստը, բնօրինակ "
+"ֆայլը և ողջ պատմությունը։"
+
+#: documents/templates/documents/verify.html:10
+msgid "Check"
+msgstr "Ստուգել"
+
+#: documents/templates/documents/verify.html:16
+#, python-format
+msgid "%(number)s was never issued"
+msgstr "%(number)s վկայագիր երբեք չի տրվել"
+
+#: documents/templates/documents/verify.html:17
+msgid ""
+"No certificate with this number exists on this service. Check for typing "
+"mistakes; if the number is right, treat the document as unverified."
+msgstr ""
+"Այս համարով վկայագիր այս ծառայությունում չկա։ Ստուգեք տառասխալները. եթե "
+"համարը ճիշտ է, փաստաթուղթը համարեք չստուգված։"
+
+#: documents/templates/documents/verify.html:24
+msgid "Valid certified translation"
+msgstr "Վավեր վավերացված թարգմանություն"
+
+#: documents/templates/documents/verify.html:24
+msgid "Verification failed"
+msgstr "Ստուգումը ձախողվեց"
+
+#: documents/templates/documents/verify.html:25
+#, python-format
+msgid "%(t)s, %(s)s to %(g)s, certified by %(n)s."
+msgstr "%(t)s, %(s)s → %(g)s, վավերացրել է %(n)s-ը։"
+
+#: documents/templates/documents/verify.html:26
+msgid "Reason:"
+msgstr "Պատճառը՝"
+
+#: documents/templates/documents/verify.html:32
+msgid "Do you hold the original document?"
+msgstr "Բնօրինակ փաստաթուղթը ձե՞ր մոտ է։"
+
+#: documents/templates/documents/verify.html:33
+msgid ""
+"Choose the file that was translated. Its fingerprint is compared on the "
+"server; the file is not stored."
+msgstr ""
+"Ընտրեք թարգմանված ֆայլը։ Դրա մատնահետքը համեմատվում է սերվերում, ֆայլը չի "
+"պահվում։"
+
+#: documents/templates/documents/verify.html:35
+msgid "Original document file"
+msgstr "Բնօրինակ փաստաթղթի ֆայլը"
+
+#: documents/templates/documents/verify.html:37
+msgid "Compare"
+msgstr "Համեմատել"
+
+#: documents/templates/documents/verify.html:40
+msgid "This file is exactly the source document that was translated."
+msgstr "Այս ֆայլը հենց այն բնօրինակ փաստաթուղթն է, որը թարգմանվել է։"
+
+#: documents/templates/documents/verify.html:40
+msgid "This file is not the document that was certified."
+msgstr "Այս ֆայլը վավերացված փաստաթուղթը չէ։"
+
+#: documents/templates/documents/verify.html:43
+msgid "Technical details for independent checking"
+msgstr "Տեխնիկական մանրամասներ՝ անկախ ստուգման համար"
+
+#: documents/templates/documents/verify.html:46
+msgid "Signed at"
+msgstr "Ստորագրման ժամանակը"
+
+#: documents/templates/documents/verify.html:48
+msgid "Content SHA-256"
+msgstr "Բովանդակության SHA-256"
+
+#: documents/templates/documents/verify.html:49
+msgid "Ed25519 signature"
+msgstr "Ed25519 ստորագրություն"
+
+#: documents/templates/documents/verify.html:50
+msgid "Machine-readable"
+msgstr "Մեքենայաընթեռնելի"
+
+#: documents/templates/documents/verify.html:56
+msgid "Signature"
+msgstr "Ստորագրություն"
+
+#: documents/templates/documents/verify.html:56
+msgid "The notary's Ed25519 signature is checked against their public key."
+msgstr "Նոտարի Ed25519 ստորագրությունը ստուգվում է նրա հանրային բանալիով։"
+
+#: documents/templates/documents/verify.html:57
+msgid "Content"
+msgstr "Բովանդակություն"
+
+#: documents/templates/documents/verify.html:57
+msgid "The translated text must match exactly what was signed."
+msgstr "Թարգմանված տեքստը պետք է ճշգրիտ համընկնի ստորագրվածի հետ։"
+
+#: documents/templates/documents/verify.html:58
+msgid "Every step is chained by fingerprints, so tampering shows."
+msgstr "Յուրաքանչյուր քայլ կապված է մատնահետքերով, ուստի կեղծումը երևում է։"
+
+#: documents/templatetags/doclingo.py:8
+msgid "Read next to its label"
+msgstr "Կարդացվել է պիտակի կողքից"
+
+#: documents/templatetags/doclingo.py:9
+msgid "Confirmed by the machine-readable zone"
+msgstr "Հաստատվել է մեքենայաընթեռնելի գոտով"
+
+#: documents/templatetags/doclingo.py:10
+msgid "Corrected using the machine-readable zone"
+msgstr "Ուղղվել է մեքենայաընթեռնելի գոտու միջոցով"
+
+#: documents/templatetags/doclingo.py:11
+msgid "Taken from the machine-readable zone"
+msgstr "Վերցվել է մեքենայաընթեռնելի գոտուց"
+
+#: documents/templatetags/doclingo.py:12
+msgid "Label read approximately"
+msgstr "Պիտակը կարդացվել է մոտավոր"
+
+#: documents/templatetags/doclingo.py:12
+msgid "Not found on the page"
+msgstr "Էջում չի գտնվել"
+
+#: documents/templatetags/doclingo.py:13
+msgid "Entered by hand"
+msgstr "Մուտքագրվել է ձեռքով"
+
+#: documents/templatetags/doclingo.py:16
+msgid "Transliterated"
+msgstr "Տառադարձված"
+
+#: documents/templatetags/doclingo.py:16
+msgid "Date rewritten"
+msgstr "Ամսաթիվը վերաձևակերպված"
+
+#: documents/templatetags/doclingo.py:17
+msgid "Copied as is"
+msgstr "Պատճենված անփոփոխ"
+
+#: documents/templatetags/doclingo.py:17
+msgid "Standard term"
+msgstr "Ստանդարտ եզրույթ"
+
+#: documents/templatetags/doclingo.py:18
+msgid "Legal glossary"
+msgstr "Իրավական բառարան"
+
+#: documents/templatetags/doclingo.py:18
+msgid "Partly from glossary"
+msgstr "Մասամբ բառարանից"
+
+#: documents/templatetags/doclingo.py:19
+msgid "Glossary and transliteration"
+msgstr "Բառարան և տառադարձում"
+
+#: documents/templatetags/doclingo.py:20
+msgid "Translation memory"
+msgstr "Թարգմանչական հիշողություն"
+
+#: documents/templatetags/doclingo.py:20
+msgid "Similar past translation"
+msgstr "Նման նախկին թարգմանություն"
+
+#: documents/templatetags/doclingo.py:21
+msgid "Needs translating"
+msgstr "Պետք է թարգմանել"
+
+#: documents/templatetags/doclingo.py:21
+msgid "Unit converted"
+msgstr "Միավորը փոխարկված"
+
+#: documents/templatetags/doclingo.py:22
+msgid "Empty"
+msgstr "Դատարկ"
+
+#: documents/templatetags/doclingo.py:25
+msgid "uploaded the document"
+msgstr "վերբեռնեց փաստաթուղթը"
+
+#: documents/templatetags/doclingo.py:25
+msgid "read and translated the document"
+msgstr "կարդաց և թարգմանեց փաստաթուղթը"
+
+#: documents/templatetags/doclingo.py:26
+msgid "started translation review"
+msgstr "սկսեց թարգմանության ստուգումը"
+
+#: documents/templatetags/doclingo.py:27
+msgid "released translation review"
+msgstr "ազատեց թարգմանության ստուգումը"
+
+#: documents/templatetags/doclingo.py:28
+msgid "sent it to a notary"
+msgstr "ուղարկեց նոտարին"
+
+#: documents/templatetags/doclingo.py:28
+msgid "started certification"
+msgstr "սկսեց վավերացումը"
+
+#: documents/templatetags/doclingo.py:29
+msgid "released certification"
+msgstr "ազատեց վավերացումը"
+
+#: documents/templatetags/doclingo.py:30
+msgid "returned it to the translator"
+msgstr "վերադարձրեց թարգմանչին"
+
+#: documents/templatetags/doclingo.py:31
+msgid "certified and signed"
+msgstr "վավերացրեց և ստորագրեց"
+
+#: documents/templatetags/doclingo.py:31
+msgid "rejected the document"
+msgstr "մերժեց փաստաթուղթը"
+
+#: documents/templatetags/doclingo.py:32
+msgid "re-ran the pipeline"
+msgstr "վերագործարկեց մշակումը"
+
+#: documents/templatetags/doclingo.py:32
+msgid "revoked the certificate"
+msgstr "չեղարկեց վկայագիրը"
+
+#: documents/templatetags/doclingo.py:33
+msgid "edited the translation"
+msgstr "խմբագրեց թարգմանությունը"
+
+#: documents/templatetags/doclingo.py:33
+msgid "downloaded a copy"
+msgstr "ներբեռնեց պատճենը"
+
+#: documents/templatetags/doclingo.py:34
+msgid "hit a processing error"
+msgstr "մշակման սխալ"
+
+#: documents/templatetags/doclingo.py:35
+msgid "deleted the source files (retention)"
+msgstr "ջնջեց բնօրինակ ֆայլերը (պահպանման ժամկետ)"
+
+#: documents/templatetags/doclingo.py:39
+msgid "You uploaded the document"
+msgstr "Դուք վերբեռնեցիք փաստաթուղթը"
+
+#: documents/templatetags/doclingo.py:40
+msgid "Text read and machine-translated"
+msgstr "Տեքստը կարդացվեց և մեքենայորեն թարգմանվեց"
+
+#: documents/templatetags/doclingo.py:41
+msgid "A sworn translator started checking it"
+msgstr "Երդվյալ թարգմանիչը սկսեց ստուգել այն"
+
+#: documents/templatetags/doclingo.py:42
+msgid "Translator finished; sent to a notary"
+msgstr "Թարգմանիչն ավարտեց, ուղարկվեց նոտարին"
+
+#: documents/templatetags/doclingo.py:43
+msgid "A notary started the certification"
+msgstr "Նոտարը սկսեց վավերացումը"
+
+#: documents/templatetags/doclingo.py:44
+msgid "The notary asked the translator for corrections"
+msgstr "Նոտարը թարգմանչից ուղղումներ խնդրեց"
+
+#: documents/templatetags/doclingo.py:45
+msgid "Certified and signed by the notary"
+msgstr "Վավերացվեց և ստորագրվեց նոտարի կողմից"
+
+#: documents/templatetags/doclingo.py:46
+msgid "The document couldn't be certified"
+msgstr "Փաստաթուղթը հնարավոր չեղավ վավերացնել"
+
+#: documents/templatetags/doclingo.py:47
+msgid "The certificate was revoked"
+msgstr "Վկայագիրը չեղարկվեց"
+
+#: documents/templatetags/doclingo.py:48
+msgid "The file couldn't be read"
+msgstr "Ֆայլը հնարավոր չեղավ կարդալ"
+
+#: documents/templatetags/doclingo.py:49
+msgid "Your original was deleted after the retention period"
+msgstr "Ձեր բնօրինակը ջնջվեց պահպանման ժամկետից հետո"
+
+#: documents/templatetags/doclingo.py:51
+msgid "Open file"
+msgstr "Ֆայլի բացում"
+
+#: documents/templatetags/doclingo.py:51
+msgid "Straighten and read"
+msgstr "Ուղղում և ընթերցում"
+
+#: documents/templatetags/doclingo.py:52
+msgid "Classify"
+msgstr "Դասակարգում"
+
+#: documents/templatetags/doclingo.py:52
+msgid "Extract fields"
+msgstr "Դաշտերի դուրսբերում"
+
+#: documents/templatetags/doclingo.py:53
+msgid "Translate"
+msgstr "Թարգմանություն"
+
+#: documents/views.py:112
+msgid "In progress"
+msgstr "Ընթացքում"
+
+#: documents/views.py:112
+msgid "Needs attention"
+msgstr "Պահանջում է ուշադրություն"
+
+#: documents/views.py:124
+msgid "Document received. We're reading it now."
+msgstr "Փաստաթուղթը ստացվեց։ Այժմ այն կարդում ենք։"
+
+#: documents/views.py:153 documents/views.py:155
+msgid "We're reading your document"
+msgstr "Կարդում ենք ձեր փաստաթուղթը"
+
+#: documents/views.py:153 documents/views.py:155
+msgid ""
+"This usually takes under a minute. You can leave this page; the status "
+"updates by itself."
+msgstr ""
+"Սովորաբար սա տևում է մեկ րոպեից պակաս։ Կարող եք լքել էջը․ կարգավիճակը "
+"թարմացվում է ինքնաշխատ։"
+
+#: documents/views.py:157
+msgid "Waiting for a sworn translator"
+msgstr "Սպասում է երդվյալ թարգմանչին"
+
+#: documents/views.py:157
+msgid ""
+"The machine translation is done. A sworn translator will check every line."
+msgstr ""
+"Մեքենայական թարգմանությունը պատրաստ է։ Երդվյալ թարգմանիչը կստուգի "
+"յուրաքանչյուր տող։"
+
+#: documents/views.py:159
+msgid "A sworn translator is checking it"
+msgstr "Երդվյալ թարգմանիչը ստուգում է այն"
+
+#: documents/views.py:159
+msgid ""
+"They compare every line with your original and correct names, dates and "
+"terms."
+msgstr ""
+"Նա համեմատում է յուրաքանչյուր տող ձեր բնօրինակի հետ և ուղղում անունները, "
+"ամսաթվերը և եզրույթները։"
+
+#: documents/views.py:161
+msgid ""
+"The translator has finished. A notary will compare the translation with the "
+"original and certify it."
+msgstr ""
+"Թարգմանիչն ավարտել է։ Նոտարը կհամեմատի թարգմանությունը բնօրինակի հետ և "
+"կվավերացնի այն։"
+
+#: documents/views.py:163
+msgid "A notary is certifying it"
+msgstr "Նոտարը վավերացնում է այն"
+
+#: documents/views.py:163
+msgid "Once signed, you can download the certified translation here."
+msgstr ""
+"Ստորագրվելուց հետո կարող եք այստեղ ներբեռնել վավերացված թարգմանությունը։"
+
+#: documents/views.py:165
+msgid "Your certified translation is ready"
+msgstr "Ձեր վավերացված թարգմանությունը պատրաստ է"
+
+#: documents/views.py:165
+msgid ""
+"Print it or send the PDF. Anyone can confirm it's genuine by scanning the QR"
+" code on it."
+msgstr ""
+"Տպեք այն կամ ուղարկեք PDF-ը։ Ցանկացած մեկը կարող է հաստատել դրա իսկությունը՝"
+" սկանավորելով QR կոդը։"
+
+#: documents/views.py:167
+msgid "This document can't be certified"
+msgstr "Այս փաստաթուղթը հնարավոր չէ վավերացնել"
+
+#: documents/views.py:169
+msgid "We couldn't read this file"
+msgstr "Չկարողացանք կարդալ այս ֆայլը"
+
+#: documents/views.py:169
+msgid ""
+"Upload a sharper scan or a photo taken in good light, with the whole page in"
+" the frame."
+msgstr ""
+"Վերբեռնեք ավելի հստակ սկան կամ լավ լույսի ներքո արված լուսանկար, որում "
+"ամբողջ էջը երևում է։"
+
+#: documents/views.py:387
+msgid "It's yours. Check the highlighted items, then send it to a notary."
+msgstr "Այն ձերն է։ Ստուգեք նշված կետերը, ապա ուղարկեք նոտարին։"
+
+#: documents/views.py:388
+msgid "Released. Another translator can pick it up."
+msgstr "Ազատված է։ Այլ թարգմանիչ կարող է վերցնել այն։"
+
+#: documents/views.py:389
+msgid "Sent to a notary. Thank you!"
+msgstr "Ուղարկվեց նոտարին։ Շնորհակալություն։"
+
+#: documents/views.py:390
+msgid ""
+"It's yours. Compare the final document with the original, then certify it."
+msgstr ""
+"Այն ձերն է։ Համեմատեք վերջնական փաստաթուղթը բնօրինակի հետ, ապա վավերացրեք։"
+
+#: documents/views.py:391
+msgid "Released. Another notary can pick it up."
+msgstr "Ազատված է։ Այլ նոտար կարող է վերցնել այն։"
+
+#: documents/views.py:392
+msgid "Returned to the translator with your note."
+msgstr "Վերադարձվեց թարգմանչին՝ ձեր նշումով։"
+
+#: documents/views.py:393
+msgid "Certified and signed. The client can download it now."
+msgstr "Վավերացված և ստորագրված է։ Հաճախորդն այժմ կարող է ներբեռնել այն։"
+
+#: documents/views.py:394
+msgid "Rejected. The client can see your reason."
+msgstr "Մերժված է։ Հաճախորդը կտեսնի ձեր պատճառը։"
+
+#: documents/views.py:395
+msgid "Reading the document again."
+msgstr "Փաստաթուղթը կրկին կարդացվում է։"
+
+#: documents/views.py:396
+msgid "Certificate revoked. The verification page now shows it as revoked."
+msgstr ""
+"Վկայագիրը չեղարկվեց։ Ստուգման էջն այժմ այն ցույց է տալիս որպես չեղարկված։"
+
+#: documents/views.py:477
+msgid "Notary signature is genuine"
+msgstr "Նոտարի ստորագրությունն իսկական է"
+
+#: documents/views.py:478
+msgid "Certified text unchanged"
+msgstr "Վավերացված տեքստն անփոփոխ է"
+
+#: documents/views.py:479
+msgid "Original file unchanged"
+msgstr "Բնօրինակ ֆայլն անփոփոխ է"
+
+#: documents/views.py:480
+msgid "History intact"
+msgstr "Պատմությունն ամբողջական է"
+
+#: documents/views.py:480
+msgid "Not revoked"
+msgstr "Չեղարկված չէ"
+
+#: documents/templates/40x.html:1
+msgid "No access"
+msgstr "Մուտք չկա"
+
+#: documents/templates/40x.html:1
+msgid "You don't have access to this page"
+msgstr "Դուք այս էջի հասանելիություն չունեք"
+
+#: documents/templates/40x.html:1
+msgid ""
+"It belongs to another account or to another role. If you think you should "
+"see it, sign in with the right account."
+msgstr ""
+"Այն պատկանում է այլ հաշվի կամ այլ դերի։ Եթե կարծում եք, որ պետք է տեսնեք "
+"այն, մուտք գործեք ճիշտ հաշվով։"
+
+#: documents/templates/40x.html:1
+msgid "Page not found"
+msgstr "Էջը չի գտնվել"
+
+#: documents/templates/40x.html:1
+msgid "This page doesn't exist"
+msgstr "Այս էջը գոյություն չունի"
+
+#: documents/templates/40x.html:1
+msgid "The link may be mistyped, or the document was removed."
+msgstr "Հնարավոր է՝ հղումը սխալ է մուտքագրված, կամ փաստաթուղթը հեռացվել է։"

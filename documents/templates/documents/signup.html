@@ -1,0 +1,21 @@
+{% extends "documents/base.html" %}{% load i18n %}
+{% block title %}{% translate "Create an account" %}{% endblock %}
+{% block fullbleed %}
+<main class="auth" id="main" tabindex="-1">
+  <div class="art" aria-hidden="true">
+    <span data-guilloche data-size="900" data-layers="12" data-w=".6" data-seed="2" data-color="#4FD6BB" style="position:absolute;width:150%;aspect-ratio:1;left:-25%;top:-30%;opacity:.45"></span>
+    <p>{% translate "Upload once. Get a certified translation anyone can verify by scanning it." %}</p>
+  </div>
+  <div class="form">
+    <div>
+      <h1 class="display">{% translate "Create an account" %}</h1>
+      <p class="muted lead-s">{% translate "Already have one?" %} <a href="{% url 'login' %}">{% translate "Sign in" %}</a></p>
+      <form method="post" class="stack" novalidate>{% csrf_token %}
+        {% for f in form %}<div class="field{% if f.errors %} has-err{% endif %}">{{ f.label_tag }}{{ f }}
+          {% if f.errors %}<div class="field-err" role="alert">{{ f.errors|join:" " }}</div>{% elif f.help_text %}<details class="help"><summary>{% translate "Requirements" %}</summary>{{ f.help_text|safe }}</details>{% endif %}</div>{% endfor %}
+        <button class="btn primary lg block" type="submit">{% translate "Create account" %}</button>
+      </form>
+    </div>
+  </div>
+</main>
+{% endblock %}

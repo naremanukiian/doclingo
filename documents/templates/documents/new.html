@@ -1,0 +1,103 @@
+{% extends "documents/base.html" %}{% load i18n doclingo %}
+{% block title %}{% translate "New translation" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <a class="back" href="{% url 'index' %}">← {% translate "My translations" %}</a>
+    <h1 class="display">{% translate "New certified translation" %}</h1>
+    <p class="muted">{% translate "Three short steps. You can follow the progress afterwards and download the result here." %}</p>
+  </div>
+</div>
+
+<div class="new-layout">
+<form method="post" enctype="multipart/form-data" class="sheet steps-form" data-upload novalidate
+      data-max-bytes="{{ max_bytes }}" data-exts="{{ exts }}">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert err" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+
+  <fieldset class="step">
+    <legend><span class="n">1</span>{% translate "Your document" %}</legend>
+    <label class="drop{% if form.file.errors %} invalid{% endif %}" for="{{ form.file.id_for_label }}">
+      <span class="rosette" data-guilloche data-size="520" data-layers="11" data-w=".55" aria-hidden="true"></span>
+      <span class="inner">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 26V8M13 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 26v5a3 3 0 003 3h20a3 3 0 003-3v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="big">{% translate "Drop a scan or a photo here" %}</span>
+        <span class="muted small">{% translate "or" %} <u>{% translate "choose a file" %}</u> · {% translate "PDF, JPG, PNG or TIFF, up to 20 MB" %}</span>
+        <span class="picked small" aria-live="polite"></span>
+      </span>
+      <span class="preview" aria-hidden="true"></span>
+      <span class="upload-bar" aria-hidden="true"><i></i></span>
+      <input type="file" name="file" id="{{ form.file.id_for_label }}" required accept="image/*,.pdf,.tif,.tiff" aria-describedby="file-help file-err">
+    </label>
+    <p class="help" id="file-help">{% translate "Take the photo in daylight, flat on a table, with all four corners in the frame. A slightly crooked photo is fine — it gets straightened." %}</p>
+    <p class="field-err" id="file-err" role="alert">{{ form.file.errors|join:" " }}</p>
+  </fieldset>
+
+  <fieldset class="step">
+    <legend><span class="n">2</span>{% translate "Languages" %}</legend>
+    <div class="lang-pair">
+      <div class="field">{{ form.source_lang.label_tag }}{{ form.source_lang }}</div>
+      <button class="icon-btn swap" type="button" data-swap aria-label="{% translate 'Swap languages' %}" title="{% translate 'Swap languages' %}">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h11l-3-3M15 12H4l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="field">{{ form.target_lang.label_tag }}{{ form.target_lang }}</div>
+    </div>
+    <p class="field-err" id="lang-err" role="alert"></p>
+    <div class="field">{{ form.requested_type.label_tag }}{{ form.requested_type }}
+      <p class="help">{% translate "Leave it on automatic: the type is recognised from the page." %}</p></div>
+  </fieldset>
+
+  <fieldset class="step">
+    <legend><span class="n">3</span>{% translate "Turnaround" %}</legend>
+    <div class="choice-cards" role="radiogroup" aria-label="{% translate 'Turnaround' %}">
+      <label class="choice">
+        <input type="radio" name="priority" value="standard" {% if form.priority.value != "express" %}checked{% endif %}>
+        <span class="choice-body"><b>{% translate "Standard" %}</b>
+          <span class="small muted">{% blocktranslate with h=sla.standard %}within {{ h }} hours{% endblocktranslate %}</span>
+          <span class="small">{% translate "Ready by" %} <time datetime="{{ ready.standard|date:'c' }}">{{ ready.standard|date:"D j M, H:i" }}</time></span></span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="priority" value="express" {% if form.priority.value == "express" %}checked{% endif %}>
+        <span class="choice-body"><b>{% translate "Express" %}</b>
+          <span class="small muted">{% blocktranslate with h=sla.express %}within {{ h }} hours, handled first{% endblocktranslate %}</span>
+          <span class="small">{% translate "Ready by" %} <time datetime="{{ ready.express|date:'c' }}">{{ ready.express|date:"D j M, H:i" }}</time></span></span>
+      </label>
+    </div>
+    <div class="field">{{ form.client_reference.label_tag }}{{ form.client_reference }}
+      <p class="help">{% translate "Optional. Printed nowhere — it only helps you find the document later." %}</p></div>
+  </fieldset>
+
+  <div class="submit-row">
+    <button class="btn primary lg" type="submit">{% translate "Upload and translate" %}</button>
+    <p class="small muted">{% translate "Files are encrypted at rest and deleted after the retention period. Only you and the assigned translator and notary can see them." %}</p>
+  </div>
+</form>
+
+<aside class="side">
+  <section class="sheet">
+    <h2>{% translate "What you will get" %}</h2>
+    <ul class="ticks">
+      <li>{% translate "A certified translation as PDF, ready to print or send" %}</li>
+      <li>{% translate "The same translation as an editable Word file" %}</li>
+      <li>{% translate "Checked line by line by a sworn translator" %}</li>
+      <li>{% translate "Signed by a notary, with a QR code anyone can scan to verify it" %}</li>
+    </ul>
+  </section>
+  <section class="sheet">
+    <h2>{% translate "Documents we recognise" %}</h2>
+    <ul class="types">
+      {% for s in schemas %}{% if s.slug != "generic" %}
+      <li class="type-row">
+        <span data-guilloche data-size="120" data-layers="5" data-w="1.1" data-seed="{{ forloop.counter }}" aria-hidden="true"></span>
+        <div><b>{{ s|schema_title }}</b>
+          <p class="small muted">{% if s.has_mrz %}{% translate "Checked against the machine-readable zone" %}{% else %}{% blocktranslate count n=s.fields|length %}{{ n }} field{% plural %}{{ n }} fields{% endblocktranslate %}{% endif %}</p></div>
+      </li>
+      {% endif %}{% endfor %}
+      <li class="type-row">
+        <span data-guilloche data-size="120" data-layers="3" data-w="1.1" data-seed="9" aria-hidden="true"></span>
+        <div><b>{% translate "Any other document" %}</b><p class="small muted">{% translate "Translated paragraph by paragraph." %}</p></div>
+      </li>
+    </ul>
+  </section>
+</aside>
+</div>
+{% endblock %}
