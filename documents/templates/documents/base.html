@@ -40,7 +40,7 @@
     </nav>
     <div class="tools">
       {% if user.is_authenticated %}
-      <a class="btn sm primary new-btn" href="{% url 'new_translation' %}" {% if here == 'new_translation' %}aria-current="page"{% endif %}>
+      <a class="btn sm primary new-btn" href="{% url 'new_translation' %}" title="{% translate 'New translation' %}" {% if here == 'new_translation' %}aria-current="page"{% endif %}>
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <span>{% translate "New translation" %}</span></a>
       <button class="kbd-btn" type="button" data-open-palette aria-label="{% translate 'Search' %}" aria-keyshortcuts="Control+K">

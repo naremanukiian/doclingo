@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 16:54+0400\n"
+"POT-Creation-Date: 2026-12-13 21:01+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -245,6 +245,42 @@ msgstr "Администрирование"
 msgid "glossary only"
 msgstr "только глоссарий"
 
+#: documents/forms.py:18 documents/templates/documents/detail.html:8
+#: documents/templates/documents/detail_client.html:8
+#: documents/templates/documents/index.html:49
+#: documents/templates/documents/queue.html:53
+msgid "Document"
+msgstr "Документ"
+
+#: documents/forms.py:18
+#| msgid "PDF, JPG, PNG or TIFF, up to 20 MB"
+msgid "PDF, PNG, JPG or TIFF, up to 20 MB"
+msgstr "PDF, PNG, JPG или TIFF, до 20 МБ"
+
+#: documents/forms.py:19
+#| msgid "Document"
+msgid "Document language"
+msgstr "Язык документа"
+
+#: documents/forms.py:20
+#| msgid "Translate again"
+msgid "Translate into"
+msgstr "Перевести на"
+
+#: documents/forms.py:21
+#| msgid "Document"
+msgid "Document type"
+msgstr "Тип документа"
+
+#: documents/forms.py:22 documents/templates/documents/new.html:50
+#: documents/templates/documents/new.html:51
+msgid "Turnaround"
+msgstr "Срок"
+
+#: documents/forms.py:23
+msgid "Client / case reference"
+msgstr "Номер клиента или дела"
+
 #: documents/forms.py:29
 #, python-format
 msgid "This file type (%s) can't be read. Use PDF, JPG, PNG or TIFF."
@@ -306,7 +342,7 @@ msgstr "Заверено"
 msgid "Rejected"
 msgstr "Отклонено"
 
-#: documents/models.py:44
+#: documents/models.py:44 documents/templates/documents/detail_client.html:62
 msgid "Certificate revoked"
 msgstr "Сертификат отозван"
 
@@ -325,6 +361,50 @@ msgstr "Срочный (12 ч)"
 #: documents/services/taxonomy.py:362
 msgid "Recognise automatically"
 msgstr "Определить автоматически"
+
+#: documents/services/workflow.py:62
+#| msgid "started translation review"
+msgid "Claim for translation review"
+msgstr "Взять на проверку"
+
+#: documents/services/workflow.py:64 documents/services/workflow.py:69
+msgid "Release"
+msgstr "Освободить"
+
+#: documents/services/workflow.py:66
+#| msgid "sent it to a notary"
+msgid "Submit to notary"
+msgstr "Отправить нотариусу"
+
+#: documents/services/workflow.py:67
+#| msgid "started certification"
+msgid "Claim for certification"
+msgstr "Взять на заверение"
+
+#: documents/services/workflow.py:71
+#| msgid "returned it to the translator"
+msgid "Return to translator"
+msgstr "Вернуть переводчику"
+
+#: documents/services/workflow.py:73
+#: documents/templates/documents/detail.html:272
+msgid "Certify & sign"
+msgstr "Заверить и подписать"
+
+#: documents/services/workflow.py:75
+#| msgid "rejected the document"
+msgid "Reject document"
+msgstr "Отклонить документ"
+
+#: documents/services/workflow.py:77
+#| msgid "re-ran the pipeline"
+msgid "Re-run pipeline"
+msgstr "Обработать заново"
+
+#: documents/services/workflow.py:79
+#| msgid "revoked the certificate"
+msgid "Revoke certificate"
+msgstr "Отозвать сертификат"
 
 #: documents/services/workflow.py:96
 #, python-format
@@ -378,6 +458,39 @@ msgstr[1] "У %d обязательных полей нет перевода"
 msgstr[2] "У %d обязательных полей нет перевода"
 msgstr[3] "У %d обязательных полей нет перевода"
 
+#: documents/templates/403.html:2
+msgid "No access"
+msgstr "Нет доступа"
+
+#: documents/templates/403.html:6
+msgid "You don't have access to this page"
+msgstr "У вас нет доступа к этой странице"
+
+#: documents/templates/403.html:7
+msgid ""
+"It belongs to another account or to another role. If you think you should "
+"see it, sign in with the right account."
+msgstr ""
+"Она относится к другой учётной записи или другой роли. Если вы должны её "
+"видеть, войдите под нужной учётной записью."
+
+#: documents/templates/403.html:8 documents/templates/404.html:8
+#: documents/templates/documents/base.html:25
+msgid "DocLingo home"
+msgstr "Главная DocLingo"
+
+#: documents/templates/404.html:2
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: documents/templates/404.html:6
+msgid "This page doesn't exist"
+msgstr "Такой страницы нет"
+
+#: documents/templates/404.html:7
+msgid "The link may be mistyped, or the document was removed."
+msgstr "Возможно, в ссылке опечатка или документ был удалён."
+
 #: documents/templates/documents/_card.html:5
 #: documents/templates/documents/detail.html:13
 #: documents/templates/documents/detail_client.html:12
@@ -424,10 +537,6 @@ msgstr ""
 #: documents/templates/documents/base.html:20
 msgid "Skip to content"
 msgstr "Перейти к содержимому"
-
-#: documents/templates/documents/base.html:25
-msgid "DocLingo home"
-msgstr "Главная DocLingo"
 
 #: documents/templates/documents/base.html:29
 #: documents/templates/documents/base.html:86
@@ -553,13 +662,6 @@ msgstr "Закрыть"
 msgid "Reading the document"
 msgstr "Документ распознаётся"
 
-#: documents/templates/documents/detail.html:8
-#: documents/templates/documents/detail_client.html:8
-#: documents/templates/documents/index.html:49
-#: documents/templates/documents/queue.html:53
-msgid "Document"
-msgstr "Документ"
-
 #: documents/templates/documents/detail.html:14
 msgid "Due"
 msgstr "Срок"
@@ -632,7 +734,6 @@ msgid "Processing failed:"
 msgstr "Ошибка обработки:"
 
 #: documents/templates/documents/detail.html:78
-#: documents/templates/documents/detail_client.html:62
 #: documents/templates/documents/verify.html:24 documents/views.py:168
 msgid "This certificate was revoked"
 msgstr "Этот сертификат отозван"
@@ -967,10 +1068,6 @@ msgstr "Я сверил(а) перевод с оригиналом докуме�
 msgid "Names, dates and document numbers match the original"
 msgstr "Имена, даты и номера документов совпадают с оригиналом"
 
-#: documents/templates/documents/detail.html:272
-msgid "Certify & sign"
-msgstr "Заверить и подписать"
-
 #: documents/templates/documents/detail_client.html:8
 msgid "Reading your document"
 msgstr "Распознаём ваш документ"
@@ -1280,11 +1377,6 @@ msgstr "Поменять языки местами"
 #: documents/templates/documents/new.html:46
 msgid "Leave it on automatic: the type is recognised from the page."
 msgstr "Оставьте автоматическое определение: тип распознаётся по странице."
-
-#: documents/templates/documents/new.html:50
-#: documents/templates/documents/new.html:51
-msgid "Turnaround"
-msgstr "Срок"
 
 #: documents/templates/documents/new.html:54
 msgid "Standard"
@@ -1950,31 +2042,3 @@ msgstr "История не нарушена"
 #: documents/views.py:480
 msgid "Not revoked"
 msgstr "Не отозван"
-
-#: documents/templates/40x.html:1
-msgid "No access"
-msgstr "Нет доступа"
-
-#: documents/templates/40x.html:1
-msgid "You don't have access to this page"
-msgstr "У вас нет доступа к этой странице"
-
-#: documents/templates/40x.html:1
-msgid ""
-"It belongs to another account or to another role. If you think you should "
-"see it, sign in with the right account."
-msgstr ""
-"Она относится к другой учётной записи или другой роли. Если вы должны её "
-"видеть, войдите под нужной учётной записью."
-
-#: documents/templates/40x.html:1
-msgid "Page not found"
-msgstr "Страница не найдена"
-
-#: documents/templates/40x.html:1
-msgid "This page doesn't exist"
-msgstr "Такой страницы нет"
-
-#: documents/templates/40x.html:1
-msgid "The link may be mistyped, or the document was removed."
-msgstr "Возможно, в ссылке опечатка или документ был удалён."

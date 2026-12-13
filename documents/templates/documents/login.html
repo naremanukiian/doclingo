@@ -21,7 +21,7 @@
       </form>
       <div class="demo small">
         <p class="muted">{% translate "Demo accounts — the password is the same as the name:" %}</p>
-        <p><button type="button" class="chip-btn" data-demo="client">client</button><button type="button" class="chip-btn" data-demo="translator">translator</button><button type="button" class="chip-btn" data-demo="notary">notary</button><button type="button" class="chip-btn" data-demo="admin">admin</button></p>
+        <p><button type="button" class="chip-btn" data-demo="client">client</button><button type="button" class="chip-btn" data-demo="translator">translator</button><button type="button" class="chip-btn" data-demo="notary">notary</button>{% if demo_admin %}<button type="button" class="chip-btn" data-demo="admin">admin</button>{% endif %}</p>
       </div>
       <p class="small muted"><a href="{% url 'verify' %}">{% translate "Check a certificate without signing in" %}</a></p>
     </div>

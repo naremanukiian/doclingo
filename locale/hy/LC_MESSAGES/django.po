@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 16:54+0400\n"
+"POT-Creation-Date: 2026-12-13 21:01+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -245,6 +245,42 @@ msgstr "Կառավարում"
 msgid "glossary only"
 msgstr "միայն բառարան"
 
+#: documents/forms.py:18 documents/templates/documents/detail.html:8
+#: documents/templates/documents/detail_client.html:8
+#: documents/templates/documents/index.html:49
+#: documents/templates/documents/queue.html:53
+msgid "Document"
+msgstr "Փաստաթուղթ"
+
+#: documents/forms.py:18
+#| msgid "PDF, JPG, PNG or TIFF, up to 20 MB"
+msgid "PDF, PNG, JPG or TIFF, up to 20 MB"
+msgstr "PDF, PNG, JPG կամ TIFF՝ մինչև 20 ՄԲ"
+
+#: documents/forms.py:19
+#| msgid "Document"
+msgid "Document language"
+msgstr "Փաստաթղթի լեզուն"
+
+#: documents/forms.py:20
+#| msgid "Translate again"
+msgid "Translate into"
+msgstr "Թարգմանել"
+
+#: documents/forms.py:21
+#| msgid "Document"
+msgid "Document type"
+msgstr "Փաստաթղթի տեսակը"
+
+#: documents/forms.py:22 documents/templates/documents/new.html:50
+#: documents/templates/documents/new.html:51
+msgid "Turnaround"
+msgstr "Ժամկետ"
+
+#: documents/forms.py:23
+msgid "Client / case reference"
+msgstr "Հաճախորդի կամ գործի հղում"
+
 #: documents/forms.py:29
 #, python-format
 msgid "This file type (%s) can't be read. Use PDF, JPG, PNG or TIFF."
@@ -307,7 +343,7 @@ msgstr "Վավերացված է"
 msgid "Rejected"
 msgstr "Մերժված է"
 
-#: documents/models.py:44
+#: documents/models.py:44 documents/templates/documents/detail_client.html:62
 msgid "Certificate revoked"
 msgstr "Վկայագիրը չեղարկված է"
 
@@ -326,6 +362,50 @@ msgstr "Շտապ (12 ժ)"
 #: documents/services/taxonomy.py:362
 msgid "Recognise automatically"
 msgstr "Ճանաչել ինքնաշխատ"
+
+#: documents/services/workflow.py:62
+#| msgid "started translation review"
+msgid "Claim for translation review"
+msgstr "Վերցնել ստուգման"
+
+#: documents/services/workflow.py:64 documents/services/workflow.py:69
+msgid "Release"
+msgstr "Ազատել"
+
+#: documents/services/workflow.py:66
+#| msgid "sent it to a notary"
+msgid "Submit to notary"
+msgstr "Ուղարկել նոտարին"
+
+#: documents/services/workflow.py:67
+#| msgid "started certification"
+msgid "Claim for certification"
+msgstr "Վերցնել վավերացման"
+
+#: documents/services/workflow.py:71
+#| msgid "returned it to the translator"
+msgid "Return to translator"
+msgstr "Վերադարձնել թարգմանչին"
+
+#: documents/services/workflow.py:73
+#: documents/templates/documents/detail.html:272
+msgid "Certify & sign"
+msgstr "Վավերացնել և ստորագրել"
+
+#: documents/services/workflow.py:75
+#| msgid "rejected the document"
+msgid "Reject document"
+msgstr "Մերժել փաստաթուղթը"
+
+#: documents/services/workflow.py:77
+#| msgid "re-ran the pipeline"
+msgid "Re-run pipeline"
+msgstr "Կրկին մշակել"
+
+#: documents/services/workflow.py:79
+#| msgid "revoked the certificate"
+msgid "Revoke certificate"
+msgstr "Չեղարկել վկայագիրը"
 
 #: documents/services/workflow.py:96
 #, python-format
@@ -375,6 +455,39 @@ msgid_plural "%d required fields have no translation"
 msgstr[0] "%d պարտադիր դաշտ թարգմանություն չունի"
 msgstr[1] "%d պարտադիր դաշտ թարգմանություն չունի"
 
+#: documents/templates/403.html:2
+msgid "No access"
+msgstr "Մուտք չկա"
+
+#: documents/templates/403.html:6
+msgid "You don't have access to this page"
+msgstr "Դուք այս էջի հասանելիություն չունեք"
+
+#: documents/templates/403.html:7
+msgid ""
+"It belongs to another account or to another role. If you think you should "
+"see it, sign in with the right account."
+msgstr ""
+"Այն պատկանում է այլ հաշվի կամ այլ դերի։ Եթե կարծում եք, որ պետք է տեսնեք "
+"այն, մուտք գործեք ճիշտ հաշվով։"
+
+#: documents/templates/403.html:8 documents/templates/404.html:8
+#: documents/templates/documents/base.html:25
+msgid "DocLingo home"
+msgstr "DocLingo գլխավոր էջ"
+
+#: documents/templates/404.html:2
+msgid "Page not found"
+msgstr "Էջը չի գտնվել"
+
+#: documents/templates/404.html:6
+msgid "This page doesn't exist"
+msgstr "Այս էջը գոյություն չունի"
+
+#: documents/templates/404.html:7
+msgid "The link may be mistyped, or the document was removed."
+msgstr "Հնարավոր է՝ հղումը սխալ է մուտքագրված, կամ փաստաթուղթը հեռացվել է։"
+
 #: documents/templates/documents/_card.html:5
 #: documents/templates/documents/detail.html:13
 #: documents/templates/documents/detail_client.html:12
@@ -419,10 +532,6 @@ msgstr ""
 #: documents/templates/documents/base.html:20
 msgid "Skip to content"
 msgstr "Անցնել բովանդակությանը"
-
-#: documents/templates/documents/base.html:25
-msgid "DocLingo home"
-msgstr "DocLingo գլխավոր էջ"
 
 #: documents/templates/documents/base.html:29
 #: documents/templates/documents/base.html:86
@@ -548,13 +657,6 @@ msgstr "Փակել"
 msgid "Reading the document"
 msgstr "Փաստաթուղթը կարդացվում է"
 
-#: documents/templates/documents/detail.html:8
-#: documents/templates/documents/detail_client.html:8
-#: documents/templates/documents/index.html:49
-#: documents/templates/documents/queue.html:53
-msgid "Document"
-msgstr "Փաստաթուղթ"
-
 #: documents/templates/documents/detail.html:14
 msgid "Due"
 msgstr "Ժամկետ"
@@ -627,7 +729,6 @@ msgid "Processing failed:"
 msgstr "Մշակումը ձախողվեց՝"
 
 #: documents/templates/documents/detail.html:78
-#: documents/templates/documents/detail_client.html:62
 #: documents/templates/documents/verify.html:24 documents/views.py:168
 msgid "This certificate was revoked"
 msgstr "Այս վկայագիրը չեղարկվել է"
@@ -964,10 +1065,6 @@ msgid "Names, dates and document numbers match the original"
 msgstr ""
 "Անունները, ամսաթվերը և փաստաթղթերի համարները համապատասխանում են բնօրինակին"
 
-#: documents/templates/documents/detail.html:272
-msgid "Certify & sign"
-msgstr "Վավերացնել և ստորագրել"
-
 #: documents/templates/documents/detail_client.html:8
 msgid "Reading your document"
 msgstr "Ձեր փաստաթուղթը կարդացվում է"
@@ -1278,11 +1375,6 @@ msgstr "Փոխել լեզուների տեղերը"
 #: documents/templates/documents/new.html:46
 msgid "Leave it on automatic: the type is recognised from the page."
 msgstr "Թողեք ինքնաշխատ․ տեսակը ճանաչվում է էջից։"
-
-#: documents/templates/documents/new.html:50
-#: documents/templates/documents/new.html:51
-msgid "Turnaround"
-msgstr "Ժամկետ"
 
 #: documents/templates/documents/new.html:54
 msgid "Standard"
@@ -1952,31 +2044,3 @@ msgstr "Պատմությունն ամբողջական է"
 #: documents/views.py:480
 msgid "Not revoked"
 msgstr "Չեղարկված չէ"
-
-#: documents/templates/40x.html:1
-msgid "No access"
-msgstr "Մուտք չկա"
-
-#: documents/templates/40x.html:1
-msgid "You don't have access to this page"
-msgstr "Դուք այս էջի հասանելիություն չունեք"
-
-#: documents/templates/40x.html:1
-msgid ""
-"It belongs to another account or to another role. If you think you should "
-"see it, sign in with the right account."
-msgstr ""
-"Այն պատկանում է այլ հաշվի կամ այլ դերի։ Եթե կարծում եք, որ պետք է տեսնեք "
-"այն, մուտք գործեք ճիշտ հաշվով։"
-
-#: documents/templates/40x.html:1
-msgid "Page not found"
-msgstr "Էջը չի գտնվել"
-
-#: documents/templates/40x.html:1
-msgid "This page doesn't exist"
-msgstr "Այս էջը գոյություն չունի"
-
-#: documents/templates/40x.html:1
-msgid "The link may be mistyped, or the document was removed."
-msgstr "Հնարավոր է՝ հղումը սխալ է մուտքագրված, կամ փաստաթուղթը հեռացվել է։"

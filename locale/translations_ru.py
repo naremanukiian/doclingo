@@ -434,4 +434,18 @@ T = {
 "Page not found": "Страница не найдена",
 "This page doesn't exist": "Такой страницы нет",
 "The link may be mistyped, or the document was removed.": "Возможно, в ссылке опечатка или документ был удалён.",
+# workflow actions and form labels (gettext_lazy alias _l)
+"PDF, PNG, JPG or TIFF, up to 20 MB": "PDF, PNG, JPG или TIFF, до 20 МБ",
+"Document language": "Язык документа",
+"Translate into": "Перевести на",
+"Document type": "Тип документа",
+"Client / case reference": "Номер клиента или дела",
+"Claim for translation review": "Взять на проверку",
+"Release": "Освободить",
+"Submit to notary": "Отправить нотариусу",
+"Claim for certification": "Взять на заверение",
+"Return to translator": "Вернуть переводчику",
+"Reject document": "Отклонить документ",
+"Re-run pipeline": "Обработать заново",
+"Revoke certificate": "Отозвать сертификат",
 }

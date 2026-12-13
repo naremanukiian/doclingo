@@ -434,4 +434,18 @@ T = {
 "Page not found": "Էջը չի գտնվել",
 "This page doesn't exist": "Այս էջը գոյություն չունի",
 "The link may be mistyped, or the document was removed.": "Հնարավոր է՝ հղումը սխալ է մուտքագրված, կամ փաստաթուղթը հեռացվել է։",
+# workflow actions and form labels (gettext_lazy alias _l)
+"PDF, PNG, JPG or TIFF, up to 20 MB": "PDF, PNG, JPG կամ TIFF՝ մինչև 20 ՄԲ",
+"Document language": "Փաստաթղթի լեզուն",
+"Translate into": "Թարգմանել",
+"Document type": "Փաստաթղթի տեսակը",
+"Client / case reference": "Հաճախորդի կամ գործի հղում",
+"Claim for translation review": "Վերցնել ստուգման",
+"Release": "Ազատել",
+"Submit to notary": "Ուղարկել նոտարին",
+"Claim for certification": "Վերցնել վավերացման",
+"Return to translator": "Վերադարձնել թարգմանչին",
+"Reject document": "Մերժել փաստաթուղթը",
+"Re-run pipeline": "Կրկին մշակել",
+"Revoke certificate": "Չեղարկել վկայագիրը",
 }
